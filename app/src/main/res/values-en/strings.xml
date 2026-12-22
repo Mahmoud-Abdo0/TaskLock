@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TaskLock</string>
+
+    <!-- Navigation and common actions -->
+    <string name="tab_home">Home</string>
+    <string name="tab_schedule">Schedule</string>
+    <string name="tab_tasks">Tasks</string>
+    <string name="tab_stats">Statistics</string>
+    <string name="tab_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_save">Save</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_complete">Complete task</string>
+    <string name="action_postpone">Postpone</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_emergency">Emergency</string>
+    <string name="loading">Loading…</string>
+    <string name="list_separator">", "</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="details_line">%1$s · %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <string name="progress_of">%1$d / %2$d</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <plurals name="points">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="times_in_row">
+        <item quantity="one">%d time in a row</item>
+        <item quantity="other">%d times in a row</item>
+    </plurals>
+    <plurals name="postponed_times">
+        <item quantity="one">Postponed %d time</item>
+        <item quantity="other">Postponed %d times</item>
+    </plurals>
+    <plurals name="skip_countdown">
+        <item quantity="one">You can skip in %d second</item>
+        <item quantity="other">You can skip in %d seconds</item>
+    </plurals>
+
+    <!-- Modes -->
+    <string name="mode_flexible">Flexible</string>
+    <string name="mode_moderate">Medium</string>
+    <string name="mode_strict">Strict</string>
+    <string name="mode_flexible_body">You can complete or postpone the task, or skip it once its time is over. 1 point.</string>
+    <string name="mode_moderate_body" formatted="false">You can complete the task, or skip it once its time is over, after a 5-second wait. No postponing. Break Period up to 20% of the task. 2 points, or 5 from one hour.</string>
+    <string name="mode_strict_body">Only completing, with a Break Period of 5 minutes for every full hour. No break in tasks under one hour. No skipping, no postponing and no emergency button. 7 points, or 10 from one hour.</string>
+    <string name="strict_hint">Strict mode: this task can only be completed. Phone calls, messages, emergency access and settings are never blocked.</string>
+
+    <!-- States -->
+    <string name="state_pending">Upcoming</string>
+    <string name="state_active">Active</string>
+    <string name="state_awaiting">Waiting to start</string>
+    <string name="state_overdue">Overdue</string>
+    <string name="state_expired">Time over</string>
+    <string name="state_postponed">Postponed</string>
+    <string name="state_completed">Completed</string>
+    <string name="state_skipped">Skipped</string>
+    <string name="state_missed">Missed</string>
+    <string name="state_emergency">Emergency stop</string>
+    <string name="state_technical">Technical failure</string>
+    <string name="failure_device_off">The phone was off when the task ended. No points were deducted and the streak was kept.</string>
+    <string name="failure_not_delivered">Android did not let TaskLock run during this task. No points were deducted and the streak was kept.</string>
+    <string name="emergency_no_penalty">Stopped with the emergency button. No points were deducted and the streak was kept.</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_named">%1$s, %2$s</string>
+    <string name="banner_permissions_title">TaskLock is not fully set up</string>
+    <string name="banner_permissions_body">Some permissions are missing, so reminders or app blocking may not work. Tap to see which.</string>
+    <string name="completion_percent">%1$d percent of today\'s tasks completed</string>
+    <string name="home_completed">Completed today: %1$d</string>
+    <string name="home_remaining">Remaining today: %1$d</string>
+    <string name="home_points">Points balance: %1$d</string>
+    <string name="home_next">Next task</string>
+    <string name="home_no_next">Nothing else is scheduled for today or tomorrow. Enjoy your free time.</string>
+    <string name="home_streaks">Streaks</string>
+    <string name="home_no_streaks">Complete a task to start its streak.</string>
+    <string name="home_open_schedule">Today\'s schedule</string>
+    <string name="time_left_until">Time left, ends at %1$s</string>
+    <string name="resumes_at">Postponed, starts again at %1$s</string>
+    <string name="level_line">Discipline level: %1$s</string>
+    <string name="level_next">%1$d more lifetime points to reach %2$s</string>
+    <string name="level_max">You have reached the highest level.</string>
+    <string name="level_beginner">Beginner</string>
+    <string name="level_consistent">Consistent</string>
+    <string name="level_disciplined">Disciplined</string>
+    <string name="level_advanced">Advanced</string>
+    <string name="level_elite">Elite</string>
+    <string name="level_gardener">Gardener</string>
+
+    <!-- Empty states -->
+    <string name="empty_tasks_title">No tasks yet</string>
+    <string name="empty_tasks_body">Add your first task, for example “Do 10 push-ups” from 4:00 to 4:30 PM.</string>
+    <string name="empty_day_title">No tasks on this day</string>
+    <string name="empty_day_body">Time without a task is free time. It never costs points.</string>
+    <string name="empty_filter_title">Nothing here</string>
+    <string name="empty_filter_body">Tasks with this status will appear here.</string>
+    <string name="empty_points_title">No points yet</string>
+    <string name="empty_points_body">Every change to your balance will be listed here.</string>
+    <string name="no_data">No data</string>
+
+    <!-- Schedule -->
+    <string name="day_previous">Previous day</string>
+    <string name="day_next">Next day</string>
+    <string name="day_today">Today</string>
+    <string name="free_time">Free time: %1$s</string>
+
+    <!-- Tasks -->
+    <string name="filter_all">All tasks</string>
+    <string name="filter_not_counted">Not counted</string>
+    <string name="every_day">Every day</string>
+    <string name="task_new">New task</string>
+    <string name="task_edit">Edit task</string>
+    <string name="task_save">Save task</string>
+    <string name="task_saved">Task saved</string>
+    <string name="task_deleted">Task deleted. Its history was kept.</string>
+    <string name="delete_title">Delete “%1$s”?</string>
+    <string name="delete_body">The task and its upcoming times will be removed. Finished history, points and statistics stay.</string>
+    <string name="field_title">Title</string>
+    <string name="field_title_hint">For example: Do 10 push-ups</string>
+    <string name="field_description">Description (optional)</string>
+    <string name="field_start">Starts %1$s</string>
+    <string name="field_end">Ends %1$s</string>
+    <string name="pick_start">Start time</string>
+    <string name="pick_end">End time</string>
+    <string name="ends_next_day">This task ends on the following day.</string>
+    <string name="field_repeat">Repeat on</string>
+    <string name="once_hint">No day is selected, so the task happens once, on this date:</string>
+    <string name="field_date">Choose a date</string>
+    <string name="field_mode">Commitment mode</string>
+    <string name="field_restrict">Restrict distracting apps</string>
+    <string name="field_restrict_body">Blocks the apps you chose while this task is active.</string>
+    <string name="field_confirm">Ask for honest confirmation</string>
+    <string name="field_confirm_body">Asks you to confirm before the task counts as completed.</string>
+    <string name="error_title_empty">Enter a title.</string>
+    <string name="error_title_long">The title is too long.</string>
+    <string name="error_same_times">The start and end time must be different.</string>
+    <string name="error_no_day">Choose at least one day or a date.</string>
+    <string name="error_past">This time has already passed. Choose a later date or time.</string>
+    <string name="error_conflict">This overlaps with “%1$s” (%2$s – %3$s, %4$s). Two tasks cannot run at the same time. Change the time or the days.</string>
+    <string name="error_in_progress">This task has started, is postponed or is waiting for an earlier one. It can be changed after it ends.</string>
+    <string name="error_not_found">This task no longer exists.</string>
+    <string name="error_generic">Something went wrong. Nothing was changed. Please try again.</string>
+
+    <!-- Task actions -->
+    <string name="complete_title">Complete task</string>
+    <string name="complete_statement">I confirm that I honestly completed this task.</string>
+    <string name="complete_honesty">TaskLock cannot check this for you. It relies on your word.</string>
+    <string name="complete_confirm">Confirm completion</string>
+    <string name="complete_back">Go back</string>
+    <string name="note_optional">Note or evidence (optional)</string>
+    <string name="note_label">Note or evidence</string>
+    <string name="note_hint">For your own record. TaskLock does not verify it.</string>
+    <string name="note_save">Save note</string>
+    <string name="note_saved">Note saved</string>
+    <string name="skip_title">Skip this task?</string>
+    <string name="skip_body">You will lose 2 points, or what is left if you have fewer, and this task\'s streak returns to 0.</string>
+    <string name="postpone_title">Postpone task</string>
+    <string name="postpone_body">The task pauses and its end moves by the same time. You lose no points and the streak is kept. If this reaches into the next task, that one starts later but still ends at its own time.</string>
+    <string name="emergency_title">Emergency stop</string>
+    <string name="emergency_body">All TaskLock restrictions are lifted immediately. You lose no points and your streak is kept. The task is not counted as completed and cannot be resumed today.</string>
+    <string name="emergency_confirm">Release my phone</string>
+    <string name="msg_completed">Well done! +%1$d points</string>
+    <string name="msg_skipped">Task skipped. −%1$d points</string>
+    <string name="msg_postponed">Postponed until %1$s</string>
+    <string name="msg_emergency">Restrictions lifted. No points were deducted.</string>
+    <string name="msg_achievement">Achievement unlocked: %1$s</string>
+    <string name="msg_already">This task was already recorded.</string>
+    <string name="msg_started">Task started. Good luck!</string>
+    <string name="msg_not_allowed">This is not possible for this task right now.</string>
+
+    <!-- Review and focus -->
+    <string name="review_title">End-of-day review</string>
+    <string name="review_still_open">Still open</string>
+    <string name="focus_title">Focus timer</string>
+    <string name="focus_body">A simple countdown to help you concentrate. When it ends, no task is marked as completed. You decide that yourself.</string>
+    <string name="focus_task">Current task: %1$s</string>
+    <string name="focus_start">Start timer</string>
+    <string name="focus_stop">Stop timer</string>
+    <string name="focus_done_title">Focus time is over</string>
+    <string name="focus_done_body">If you finished your task, open TaskLock and mark it as completed.</string>
+
+    <!-- Statistics -->
+    <string name="points_history">Points history</string>
+    <string name="points_rules">Points are set by the mode and the planned length. Flexible: 1. Medium: 2, or 5 from 60 minutes. Strict: 7, or 10 from 60 minutes. Skipping a task costs 2. Running out of time costs nothing by itself. Your balance never goes below 0.</string>
+    <string name="penalty_reduced">Penalty %1$d, actually deducted %2$d because the balance was low</string>
+    <string name="balance_after">Balance after: %1$d</string>
+    <string name="stat_balance">Current balance</string>
+    <string name="stat_lifetime">Lifetime points earned</string>
+    <string name="stat_deducted">Total points deducted</string>
+    <string name="stat_performance">Performance</string>
+    <string name="stat_last_7_days">Last 7 days</string>
+    <string name="stat_results">Results</string>
+    <string name="stat_streaks">Streaks by task</string>
+    <string name="stat_longest_overall">Longest streak</string>
+    <string name="stat_streak_history">Past streaks</string>
+    <string name="streak_line">Current: %1$d · Longest: %2$d</string>
+    <string name="rate">%1$d%% (%2$d/%3$d)</string>
+    <string name="period_week">This week</string>
+    <string name="period_30_days">30 days</string>
+    <string name="period_month">Month</string>
+    <string name="calendar_title">Achievement calendar</string>
+    <string name="calendar_legend">A stronger colour means more tasks completed. Tap a day for details.</string>
+    <string name="calendar_month">Whole month</string>
+    <string name="calendar_weeks">By week</string>
+    <string name="month_previous">Previous month</string>
+    <string name="month_next">Next month</string>
+
+    <!-- Achievements -->
+    <string name="achievements_title">Achievements</string>
+    <string name="challenges_title">Weekly challenges</string>
+    <string name="challenges_body">They start again every week.</string>
+    <string name="challenge_ten">Complete 10 tasks</string>
+    <string name="challenge_perfect_days">Finish 3 perfect days</string>
+    <string name="challenge_no_slip">Complete 5 tasks with none skipped or missed</string>
+    <string name="unlocked_on">Unlocked %1$s</string>
+    <string name="ach_first_task">First step</string>
+    <string name="ach_first_task_body">Complete your first task.</string>
+    <string name="ach_ten_tasks">Getting going</string>
+    <string name="ach_ten_tasks_body">Complete 10 tasks.</string>
+    <string name="ach_fifty_tasks">Reliable</string>
+    <string name="ach_fifty_tasks_body">Complete 50 tasks.</string>
+    <string name="ach_hundred_tasks">One hundred</string>
+    <string name="ach_hundred_tasks_body">Complete 100 tasks.</string>
+    <string name="ach_streak_3">Good start</string>
+    <string name="ach_streak_3_body">Complete the same task 3 times in a row.</string>
+    <string name="ach_streak_7">Habit forming</string>
+    <string name="ach_streak_7_body">Complete the same task 7 times in a row.</string>
+    <string name="ach_streak_30">Unshakeable</string>
+    <string name="ach_streak_30_body">Complete the same task 30 times in a row.</string>
+    <string name="ach_perfect_day">Perfect day</string>
+    <string name="ach_perfect_day_body">Complete every task of a day.</string>
+    <string name="ach_perfect_week">Seven perfect days</string>
+    <string name="ach_perfect_week_body">Have 7 perfect days in total.</string>
+    <string name="ach_strict_10">Iron will</string>
+    <string name="ach_strict_10_body">Complete 10 tasks in strict mode.</string>
+    <string name="ach_points_500">Five hundred</string>
+    <string name="ach_points_500_body">Earn 500 points in total.</string>
+
+    <!-- Settings -->
+    <string name="settings_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_default_mode">Default commitment mode</string>
+    <string name="settings_confirm">Confirm completion</string>
+    <string name="settings_confirm_body">Ask for honest confirmation before a task counts as completed.</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_sound_body">Uses your phone\'s default notification sound and volume.</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="settings_system_notifications">Android notification settings</string>
+    <string name="settings_system_notifications_body">Importance, sound and Do Not Disturb exceptions</string>
+    <string name="settings_review">End-of-day reminder</string>
+    <string name="settings_review_body">One quiet notification with the day\'s results.</string>
+    <string name="settings_review_time">Reminder time</string>
+    <string name="settings_restrictions">App restrictions</string>
+    <string name="settings_data">Your data</string>
+    <string name="issue_blocked">Notifications are blocked in Android, so reminders cannot appear.</string>
+    <string name="issue_channel_blocked">The task reminder category is turned off in Android settings.</string>
+    <string name="issue_dnd">Do Not Disturb is on, so reminders may be hidden or silent.</string>
+    <string name="issue_sound_off">Sound for task reminders is turned off in Android settings.</string>
+    <string name="issue_ringer">Your phone is on silent or vibrate, so there will be no sound.</string>
+    <string name="issue_volume">The notification volume is at zero.</string>
+    <string name="reset_title">Reset statistics and tasks</string>
+    <string name="reset_subtitle">Deletes all tasks, history, points and streaks</string>
+    <string name="reset_body">This permanently deletes:\n• all tasks, including repeating and future ones, and a task that is running now\n• the whole history and all statistics\n• points, streaks, achievements and Break Period records\n\nAll reminders are cancelled and app blocking stops. This cannot be undone. Create a backup first if you may need this data.\n\nYour language, settings, restricted apps and local account are kept.</string>
+    <string name="reset_confirm">Delete everything</string>
+    <string name="reset_done">All tasks and statistics were deleted</string>
+
+    <!-- Permissions -->
+    <string name="permissions_title">Permissions</string>
+    <string name="permissions_all">Everything needed is allowed</string>
+    <string name="permissions_missing">Something is missing</string>
+    <string name="permissions_intro">TaskLock works without these permissions, but with less. This page shows what Android reports right now.</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_missing">Not working yet</string>
+    <string name="perm_optional">Optional</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_body">To tell you when a task starts. Without this you get no reminders.</string>
+    <string name="perm_alarms">Alarms and reminders</string>
+    <string name="perm_alarms_body">To start and end tasks at the exact minute. Without this Android may delay them by several minutes or more.</string>
+    <string name="perm_accessibility">App blocking (accessibility service)</string>
+    <string name="perm_accessibility_body">To notice when a restricted app opens during a task and cover it. It also closes the App info page during a task, so that TaskLock is not force stopped, and shows the Start button when you come back to the phone. Without this no app is blocked.</string>
+    <string name="perm_accessibility_withdraw">Withdraw consent</string>
+    <string name="perm_accessibility_not_running">The service is switched on, but Android is not running it. Switch it off and on again.</string>
+    <string name="perm_review_allow">Read and decide</string>
+    <string name="perm_open_accessibility">Open accessibility settings</string>
+    <string name="perm_restricted_settings">If Android says “Restricted setting”: open App info, tap the ⋮ menu, choose “Allow restricted settings”, then try again.</string>
+    <string name="perm_app_info">Open App info</string>
+    <string name="perm_battery">Battery optimisation</string>
+    <string name="perm_battery_body">Some phones stop apps in the background to save battery. If tasks start late, choose “Not optimised” or “Unrestricted” for TaskLock. Samsung, Xiaomi, Huawei and others may have an extra setting for background apps.</string>
+    <string name="perm_battery_open">Open battery settings</string>
+    <string name="limits_title">What Android does not allow</string>
+    <string name="limits_body">• Blocking only works while the accessibility service is running. You can turn it off in Android at any time, and TaskLock cannot prevent that. Only a phone set up as a managed device (Device Owner) allows more, and that requires a factory reset.\n• A restricted app may be visible for a moment before it is covered.\n• If you force stop TaskLock, Android runs nothing until you open it again.\n• Alarms can be late in battery saving mode or without the alarm permission.\n• If TaskLock could not run during a task, the task is recorded as a technical failure and costs nothing.\n• Phone, messages, emergency, settings, home screen, keyboard and alarm clock are never blocked. The only exception is the App info page of every app: it is closed while a task restricts apps, and back during a break and after the task. Internet calls in a restricted app are blocked, so do not restrict an app you need for calls.</string>
+    <string name="disclosure_title">How TaskLock uses accessibility</string>
+    <string name="disclosure_body">TaskLock asks to use Android\'s Accessibility Service for one purpose: to block the apps you choose while a task is active.\n\nWhat it uses: the name of the app that comes to the front, and the name and position of the windows visible on the screen. The second is needed to cover a restricted app in a pop-up or in split screen.\n\nWhat you should know: Android only gives the list of windows together with the technical ability to read their content. TaskLock does not use that ability. It never reads text, messages, passwords or what you type.\n\nWhat happens to it: names and positions are compared with your list in memory. Nothing is saved and nothing is sent. TaskLock has no internet permission.\n\nWhile a task restricts apps, the service also closes the App info page of every app, so that TaskLock is not force stopped. It recognises the page only by the name of the screen.\n\nIf a task is due while the phone is locked, the service opens TaskLock when you unlock it, so that you see the Start button.\n\nYou can withdraw this at any time, here or in Android settings. If the service is still off, choose TaskLock on the next page and turn it on.</string>
+    <string name="disclosure_agree">I agree</string>
+    <string name="disclosure_decline">No, thanks</string>
+    <string name="accessibility_label">TaskLock app blocking</string>
+    <string name="accessibility_summary">Blocks the apps you chose during a task</string>
+    <string name="accessibility_description">During an active task, TaskLock uses this service to see which app is in front and which windows are visible, and covers the apps you chose to restrict. It does not read text or passwords, and it stores and sends nothing. Phone calls, emergency access and settings are never blocked, except the App info page, which is closed during a task.</string>
+
+    <!-- Restricted apps -->
+    <string name="apps_title">Restricted apps</string>
+    <string name="apps_subtitle">Choose what to block during tasks</string>
+    <string name="apps_intro">These apps are blocked only while a task with restrictions is active. Phone, messages, emergency, settings, home screen, keyboard and alarm clock are not listed because they are never blocked.</string>
+    <string name="apps_not_enforced">Blocking is not working yet, because a permission is missing.</string>
+    <string name="app_info_closed">App info is closed until the task ends</string>
+    <string name="apps_locked">A task is active, so this list is locked until it ends.</string>
+    <string name="apps_all">Restrict all listed apps</string>
+    <string name="apps_all_body">Includes apps you install later. Switch off any app you need, such as health, banking or maps.</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_none">No apps found.</string>
+    <string name="block_title">%1$s is restricted right now</string>
+    <string name="block_task">Your current task: %1$s</string>
+    <string name="block_open_task">Open my task</string>
+    <string name="block_home">Go to home screen</string>
+    <string name="block_calls">Phone calls and emergency access always work.</string>
+
+    <!-- Account -->
+    <string name="account_title">Local account</string>
+    <string name="account_subtitle">Optional, stays on this phone</string>
+    <string name="account_intro">An account is optional. It adds your name to TaskLock and exists only on this phone. The password protects changes to the account. It does not lock the app or encrypt your tasks, and it cannot be recovered if you forget it.</string>
+    <string name="account_create">Create account</string>
+    <string name="account_change_name">Change name</string>
+    <string name="account_change_password">Change password</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_body">Only the name and password are deleted. Your tasks, points and history stay.</string>
+    <string name="account_saved">Account updated</string>
+    <string name="account_bad_username">The name must have 2 to 30 characters.</string>
+    <string name="account_weak_password">The password needs at least 8 characters.</string>
+    <string name="account_wrong_password">The password is not correct.</string>
+    <string name="account_none">There is no account.</string>
+    <string name="account_exists">An account already exists.</string>
+    <string name="field_username">Name</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_repeat">Repeat password</string>
+    <string name="field_current_password">Current password</string>
+    <string name="field_new_password">New password</string>
+    <string name="passwords_differ">The passwords do not match.</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_subtitle">Save or bring back your data</string>
+    <string name="backup_intro">You choose where files are saved. TaskLock uploads nothing.</string>
+    <string name="backup_encrypted">Encrypted backup</string>
+    <string name="backup_encrypted_body">Contains everything, protected with a password you choose. Without this password the file cannot be opened.</string>
+    <string name="backup_create">Create backup</string>
+    <string name="backup_password_title">Backup password</string>
+    <string name="backup_password_body">Write it down somewhere safe. It cannot be recovered.</string>
+    <string name="backup_ready">Your file is ready</string>
+    <string name="backup_choose_place">Choose where to save</string>
+    <string name="backup_saved">The file was saved.</string>
+    <string name="backup_wrong_password">Wrong password, or the file is damaged.</string>
+    <string name="backup_invalid">This is not a valid TaskLock file. Nothing was changed.</string>
+    <string name="backup_task_running">A task is running or postponed. Restore after it ends.</string>
+    <string name="backup_failed">The file could not be read or written. Nothing was changed.</string>
+    <string name="export_title">Export data</string>
+    <string name="export_body">A readable JSON file with your tasks, history and settings, without your local account.</string>
+    <string name="export_warning">This file is not encrypted. Anyone who opens it can read your tasks and notes.</string>
+    <string name="export_create">Create export</string>
+    <string name="restore_title">Restore or import</string>
+    <string name="restore_body">Opens a backup or an export. You see what it contains before anything changes.</string>
+    <string name="restore_choose">Choose file</string>
+    <string name="restore_password_title">This backup is encrypted</string>
+    <string name="restore_confirm_title">Replace current data?</string>
+    <string name="restore_confirm_body">File from %1$s\nTasks: %2$d\nHistory records: %3$d\nPoints: %4$d\n\nEverything currently in TaskLock will be replaced. To keep it, create a backup first.</string>
+    <string name="restore_confirm">Replace</string>
+    <string name="restore_done">Your data was restored.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_body">TaskLock helps you plan your day and keep your word. It works fully offline.</string>
+    <string name="about_rules_title">How it counts</string>
+    <string name="about_rules">• Points depend on the mode and the planned length. Flexible: 1. Medium: 2, or 5 from 60 minutes. Strict: 7, or 10 from 60 minutes.\n• Skipped: 2 points are deducted, never below 0, and that task\'s streak returns to 0.\n• Postponed, Break Period, emergency stop or technical failure: no points change and the streak is kept.\n• If the time ends before you complete a task, it stays active and overdue, and apps stay blocked until you complete it, or skip it if the mode allows that. It is never completed or missed by itself, and extra time does not change the reward.\n• Tasks run one after another. The next one does not start before the current one is resolved, and still ends at its own time. If all its time passes before it can start, it shows “Time over” and waits for your decision.\n• If a task is due while the phone is locked, it starts when you press “Start task”.\n• Daily streak: once all tasks of a day are resolved, you need 75% completed with flexible tasks, 90% with medium and 100% with strict. On a mixed day the strictest mode decides. Emergency stops and technical failures are left out, and days without tasks change nothing.\n• Your level depends on lifetime points, so penalties never lower it.</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_body">Everything stays on this phone. TaskLock has no internet permission, no ads, no analytics and no cloud account, and Android\'s cloud backup is turned off for it.\n\nStored on this phone: your tasks, history, points, notes, settings, the list of restricted apps and, if you create one, your local account. The password is stored only as a salted hash.\n\nAccessibility Service: used only to see which app comes to the front during blocking. The app name is neither saved nor shared.\n\nInstalled apps: the list is read to let you choose apps to restrict. It never leaves the phone.\n\nBackups and exports are files you save where you want. An export is not encrypted.\n\nUninstalling TaskLock deletes all its data. Create a backup first if you want to keep it.</string>
+
+    <!-- Notifications -->
+    <string name="channel_tasks">Task reminders</string>
+    <string name="channel_tasks_description">Before and when a task starts, before its deadline, and when the focus timer ends</string>
+    <string name="channel_info">Results</string>
+    <string name="channel_info_description">Quiet messages about tasks whose time ended before they could start, and the end-of-day review</string>
+    <string name="notification_started_body">It is time. Complete it before %1$s.</string>
+    <string name="notification_overdue_body">Its time is over and it is still active. Open TaskLock to resolve it.</string>
+    <string name="notification_awaiting_body">It is time for this task. Press “Start task” when you are ready.</string>
+    <string name="notification_expired_body">Its time ended before it could start. Nothing was deducted. You decide.</string>
+    <string name="notification_technical_body">TaskLock could not run during this task. No points were deducted.</string>
+    <string name="notification_review_body">Completed: %1$d · Skipped: %2$d · Missed: %3$d</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_body">Your changes to this task have not been saved.</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="discard_keep">Keep editing</string>
+
+    <!-- Version 1.1 -->
+    <plurals name="reward">
+        <item quantity="one">Reward for completing: %d point</item>
+        <item quantity="other">Reward for completing: %d points</item>
+    </plurals>
+    <string name="reward_hint">Set automatically from the mode and the planned length.</string>
+    <string name="reminder_off">Off</string>
+    <string name="field_reminder">Reminder before the deadline</string>
+    <string name="field_reminder_body">One notification before the task ends. Only for tasks longer than 60 minutes.</string>
+    <string name="settings_upcoming">Reminder before the next task</string>
+    <string name="settings_upcoming_body">One notification before a task starts, only while no other task is running.</string>
+    <string name="notification_deadline_body">The deadline is near. Complete it before %1$s.</string>
+    <string name="notification_upcoming_body">Your next task starts at %1$s.</string>
+    <string name="action_break">Break Period</string>
+    <string name="break_body">Restricted apps open for the time you choose, then they are blocked again by themselves. The task keeps running.</string>
+    <string name="break_start">Start break</string>
+    <string name="break_end">End break now</string>
+    <string name="break_running">Break, time left: %1$s</string>
+    <string name="break_left">Left: %1$s of %2$s</string>
+    <string name="break_left_dialog">Left for this task: %1$s</string>
+    <string name="break_used">Break used: %1$s of %2$s</string>
+    <string name="break_used_up">The Break Period of %1$s is used up.</string>
+    <string name="msg_break_started">Break started. Restricted apps are open.</string>
+    <string name="msg_break_ended">Break ended. Restrictions are back.</string>
+    <string name="waiting_body">Waiting for the earlier task to end. The deadline stays the same.</string>
+    <string name="day_streak_title">Daily streak</string>
+    <string name="day_completion">of today\'s tasks completed</string>
+    <string name="day_streak_current">Current daily streak</string>
+    <string name="day_streak_longest">Longest daily streak</string>
+    <string name="day_status_empty">No tasks count today, so the streak stays as it is.</string>
+    <string name="day_status_open">Decided when all of today\'s tasks are completed or skipped.</string>
+    <string name="day_status_reached">Today counts towards your streak.</string>
+    <string name="day_status_failed">Today did not reach the required percentage.</string>
+    <string name="day_result_line">%1$d%% completed, %2$d%% required (%3$s)</string>
+    <string name="day_streak_rules" formatted="false">Required: 75% for flexible, 90% for medium, 100% for strict. On a mixed day the strictest mode decides.</string>
+    <string name="block_patch">Restricted during your task. Close this window.</string>
+
+    <!-- Version 1.1.2 -->
+    <string name="action_start">Start task</string>
+    <string name="awaiting_body">This task was due while you were not using the phone. It starts when you press the button.</string>
+    <string name="awaiting_left">%1$s left, ends at %2$s</string>
+    <string name="overtime">Extra time: %1$s</string>
+    <string name="overdue_body">The planned time is over and the task is still active. The next task does not start before you resolve this one.</string>
+    <string name="expired_body">Its time ended before it could start, and nothing was deducted. If you did it, mark it as completed.</string>
+    <string name="scheduled_range">Planned: %1$s – %2$s</string>
+    <string name="detail_started">Actually started: %1$s</string>
+    <string name="detail_finished">Resolved: %1$s</string>
+    <string name="block_overdue">The planned time is over. The app stays restricted until you resolve the task.</string>
+    <string name="garden_seedling">Your plant: a small seedling coming out of the soil</string>
+    <string name="garden_young_plant">Your plant: a growing plant with more leaves</string>
+    <string name="garden_sturdy_plant">Your plant: a strong plant with a stem and branches</string>
+    <string name="garden_young_tree">Your plant: a young tree</string>
+    <string name="garden_large_tree">Your plant: a large tree full of leaves</string>
+    <string name="garden_garden">Your garden: a large tree with birds, grass and flowers around it</string>
+    <string name="perm_windows">Pop-up view and split screen</string>
+    <string name="perm_windows_body">Also covers a restricted app that stays visible in a pop-up or in half of the screen. This needs the list of visible windows.</string>
+</resources>

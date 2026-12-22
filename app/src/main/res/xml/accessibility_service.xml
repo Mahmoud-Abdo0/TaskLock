@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only window changes are observed. canRetrieveWindowContent is needed for the list of visible windows
+  (pop-up view and split screen). The list is switched on in code after the user agrees to it, and only
+  the app name and position of each window are used. No text is ever read.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="0"
+    android:summary="@string/accessibility_summary"
+    tools:targetApi="s" />

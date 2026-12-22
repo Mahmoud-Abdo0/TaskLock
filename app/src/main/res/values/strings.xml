@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="app_name">TaskLock</string>
+
+    <!-- التنقل والأوامر العامة -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_schedule">الجدول</string>
+    <string name="tab_tasks">المهام</string>
+    <string name="tab_stats">الإحصاءات</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_ok">موافق</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_complete">خلصت والله</string>
+    <string name="action_postpone">تأجيل</string>
+    <string name="action_skip">تخطٍّ</string>
+    <string name="action_emergency">طوارئ</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="list_separator">"، "</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="details_line">%1$s · %2$s</string>
+    <string name="percent">%1$d%%</string>
+    <string name="progress_of">%1$d / %2$d</string>
+    <string name="hours_minutes">%1$d س %2$d د</string>
+    <plurals name="points">
+        <item quantity="zero">%d نقطة</item>
+        <item quantity="one">نقطة واحدة</item>
+        <item quantity="two">نقطتان</item>
+        <item quantity="few">%d نقاط</item>
+        <item quantity="many">%d نقطة</item>
+        <item quantity="other">%d نقطة</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="zero">%d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%d دقائق</item>
+        <item quantity="many">%d دقيقة</item>
+        <item quantity="other">%d دقيقة</item>
+    </plurals>
+    <plurals name="times_in_row">
+        <item quantity="zero">%d مرة متتالية</item>
+        <item quantity="one">مرة واحدة</item>
+        <item quantity="two">مرتان متتاليتان</item>
+        <item quantity="few">%d مرات متتالية</item>
+        <item quantity="many">%d مرة متتالية</item>
+        <item quantity="other">%d مرة متتالية</item>
+    </plurals>
+    <plurals name="postponed_times">
+        <item quantity="zero">لم تُؤجَّل</item>
+        <item quantity="one">أُجِّلت مرة واحدة</item>
+        <item quantity="two">أُجِّلت مرتين</item>
+        <item quantity="few">أُجِّلت %d مرات</item>
+        <item quantity="many">أُجِّلت %d مرة</item>
+        <item quantity="other">أُجِّلت %d مرة</item>
+    </plurals>
+    <plurals name="skip_countdown">
+        <item quantity="zero">يمكنك التخطي الآن</item>
+        <item quantity="one">يمكنك التخطي بعد ثانية واحدة</item>
+        <item quantity="two">يمكنك التخطي بعد ثانيتين</item>
+        <item quantity="few">يمكنك التخطي بعد %d ثوانٍ</item>
+        <item quantity="many">يمكنك التخطي بعد %d ثانية</item>
+        <item quantity="other">يمكنك التخطي بعد %d ثانية</item>
+    </plurals>
+
+    <!-- الأوضاع -->
+    <string name="mode_flexible">مرن</string>
+    <string name="mode_moderate">متوسط</string>
+    <string name="mode_strict">صارم</string>
+    <string name="mode_flexible_body">يمكنك إكمال المهمة أو تأجيلها، أو تخطيها بعد انتهاء وقتها. نقطة واحدة.</string>
+    <string name="mode_moderate_body" formatted="false">يمكنك إكمال المهمة، أو تخطيها بعد انتهاء وقتها وانتظار 5 ثوانٍ. لا يوجد تأجيل. فترة استراحة حتى 20% من مدة المهمة. نقطتان، أو 5 نقاط من ساعة فأكثر.</string>
+    <string name="mode_strict_body">الإكمال فقط، مع استراحة 5 دقائق لكل ساعة كاملة. لا استراحة في المهام الأقل من ساعة. لا تخطي ولا تأجيل ولا زر طوارئ. 7 نقاط، أو 10 نقاط من ساعة فأكثر.</string>
+    <string name="strict_hint">الوضع الصارم: لا يمكن إلا إكمال هذه المهمة. لا تُحظر أبدًا المكالمات والرسائل والطوارئ والإعدادات.</string>
+
+    <!-- الحالات -->
+    <string name="state_pending">قادمة</string>
+    <string name="state_active">جارية</string>
+    <string name="state_awaiting">بانتظار البدء</string>
+    <string name="state_overdue">متأخرة</string>
+    <string name="state_expired">انتهى وقتها</string>
+    <string name="state_postponed">مؤجلة</string>
+    <string name="state_completed">مكتملة</string>
+    <string name="state_skipped">متخطاة</string>
+    <string name="state_missed">فائتة</string>
+    <string name="state_emergency">إيقاف طارئ</string>
+    <string name="state_technical">عطل تقني</string>
+    <string name="failure_device_off">كان الهاتف مغلقًا عند انتهاء المهمة. لم تُخصم أي نقاط وبقيت السلسلة كما هي.</string>
+    <string name="failure_not_delivered">لم يسمح أندرويد لتطبيق TaskLock بالعمل أثناء هذه المهمة. لم تُخصم أي نقاط وبقيت السلسلة كما هي.</string>
+    <string name="emergency_no_penalty">أُوقفت بزر الطوارئ. لم تُخصم أي نقاط وبقيت السلسلة كما هي.</string>
+
+    <!-- الرئيسية -->
+    <string name="greeting_morning">صباح الخير</string>
+    <string name="greeting_afternoon">طاب يومك</string>
+    <string name="greeting_evening">مساء الخير</string>
+    <string name="greeting_named">%1$s، %2$s</string>
+    <string name="banner_permissions_title">إعداد TaskLock غير مكتمل</string>
+    <string name="banner_permissions_body">بعض الأذونات ناقصة، لذلك قد لا تعمل التذكيرات أو حظر التطبيقات. اضغط لمعرفة الناقص.</string>
+    <string name="completion_percent">اكتمل %1$d بالمئة من مهام اليوم</string>
+    <string name="home_completed">المكتملة اليوم: %1$d</string>
+    <string name="home_remaining">المتبقية اليوم: %1$d</string>
+    <string name="home_points">رصيد النقاط: %1$d</string>
+    <string name="home_next">المهمة التالية</string>
+    <string name="home_no_next">لا توجد مهام أخرى اليوم أو غدًا. استمتع بوقتك الحر.</string>
+    <string name="home_streaks">السلاسل</string>
+    <string name="home_no_streaks">أكمل مهمة لتبدأ سلسلتها.</string>
+    <string name="home_open_schedule">جدول اليوم</string>
+    <string name="time_left_until">الوقت المتبقي، تنتهي عند %1$s</string>
+    <string name="resumes_at">مؤجلة، تبدأ من جديد عند %1$s</string>
+    <string name="level_line">مستوى الانضباط: %1$s</string>
+    <string name="level_next">يتبقى %1$d من النقاط المكتسبة للوصول إلى مستوى %2$s</string>
+    <string name="level_max">وصلت إلى أعلى مستوى.</string>
+    <string name="level_beginner">مبتدئ</string>
+    <string name="level_consistent">مثابر</string>
+    <string name="level_disciplined">منضبط</string>
+    <string name="level_advanced">متقدم</string>
+    <string name="level_elite">نخبة</string>
+    <string name="level_gardener">بستاني</string>
+
+    <!-- الحالات الفارغة -->
+    <string name="empty_tasks_title">لا توجد مهام بعد</string>
+    <string name="empty_tasks_body">أضف مهمتك الأولى، مثل «10 تمارين ضغط» من 4:00 إلى 4:30 مساءً.</string>
+    <string name="empty_day_title">لا توجد مهام في هذا اليوم</string>
+    <string name="empty_day_body">الوقت الخالي من المهام وقت حر، ولا يُخصم بسببه أي شيء.</string>
+    <string name="empty_filter_title">لا يوجد شيء هنا</string>
+    <string name="empty_filter_body">ستظهر هنا المهام التي لها هذه الحالة.</string>
+    <string name="empty_points_title">لا توجد نقاط بعد</string>
+    <string name="empty_points_body">سيظهر هنا كل تغيير في رصيدك.</string>
+    <string name="no_data">لا بيانات</string>
+
+    <!-- الجدول -->
+    <string name="day_previous">اليوم السابق</string>
+    <string name="day_next">اليوم التالي</string>
+    <string name="day_today">اليوم</string>
+    <string name="free_time">وقت حر: %1$s</string>
+
+    <!-- المهام -->
+    <string name="filter_all">كل المهام</string>
+    <string name="filter_not_counted">غير محتسبة</string>
+    <string name="every_day">كل يوم</string>
+    <string name="task_new">مهمة جديدة</string>
+    <string name="task_edit">تعديل المهمة</string>
+    <string name="task_save">حفظ المهمة</string>
+    <string name="task_saved">حُفظت المهمة</string>
+    <string name="task_deleted">حُذفت المهمة وبقي سجلها.</string>
+    <string name="delete_title">حذف «%1$s»؟</string>
+    <string name="delete_body">ستُحذف المهمة ومواعيدها القادمة. يبقى السجل المنتهي والنقاط والإحصاءات.</string>
+    <string name="field_title">العنوان</string>
+    <string name="field_title_hint">مثال: 10 تمارين ضغط</string>
+    <string name="field_description">الوصف (اختياري)</string>
+    <string name="field_start">البداية %1$s</string>
+    <string name="field_end">النهاية %1$s</string>
+    <string name="pick_start">وقت البداية</string>
+    <string name="pick_end">وقت النهاية</string>
+    <string name="ends_next_day">تنتهي هذه المهمة في اليوم التالي.</string>
+    <string name="field_repeat">التكرار</string>
+    <string name="once_hint">لم تختر أي يوم، لذلك ستحدث المهمة مرة واحدة في هذا التاريخ:</string>
+    <string name="field_date">اختر تاريخًا</string>
+    <string name="field_mode">وضع الالتزام</string>
+    <string name="field_restrict">تقييد التطبيقات المشتتة</string>
+    <string name="field_restrict_body">يحظر التطبيقات التي اخترتها ما دامت المهمة جارية.</string>
+    <string name="field_confirm">طلب تأكيد صادق</string>
+    <string name="field_confirm_body">يطلب منك التأكيد قبل احتساب المهمة مكتملة.</string>
+    <string name="error_title_empty">أدخل عنوانًا.</string>
+    <string name="error_title_long">العنوان طويل جدًا.</string>
+    <string name="error_same_times">يجب أن يختلف وقت البداية عن وقت النهاية.</string>
+    <string name="error_no_day">اختر يومًا واحدًا على الأقل أو تاريخًا.</string>
+    <string name="error_past">مضى هذا الوقت. اختر تاريخًا أو وقتًا لاحقًا.</string>
+    <string name="error_conflict">يتعارض هذا مع «%1$s» (%2$s – %3$s، %4$s). لا يمكن تنفيذ مهمتين في الوقت نفسه. غيّر الوقت أو الأيام.</string>
+    <string name="error_in_progress">بدأت هذه المهمة أو أُجِّلت أو تنتظر مهمة قبلها. يمكنك تغييرها بعد انتهائها.</string>
+    <string name="error_not_found">لم تعد هذه المهمة موجودة.</string>
+    <string name="error_generic">حدث خطأ ولم يتغير شيء. حاول مرة أخرى.</string>
+
+    <!-- إجراءات المهمة -->
+    <string name="complete_title">إكمال المهمة</string>
+    <string name="complete_statement">أؤكد أنني أكملت هذه المهمة بصدق.</string>
+    <string name="complete_honesty">لا يستطيع TaskLock التحقق من ذلك بنفسه، فهو يعتمد على كلمتك.</string>
+    <string name="complete_confirm">تأكيد الإكمال</string>
+    <string name="complete_back">العودة</string>
+    <string name="note_optional">ملاحظة أو دليل (اختياري)</string>
+    <string name="note_label">ملاحظة أو دليل</string>
+    <string name="note_hint">لسجلك الشخصي فقط. لا يتحقق TaskLock من صحتها.</string>
+    <string name="note_save">حفظ الملاحظة</string>
+    <string name="note_saved">حُفظت الملاحظة</string>
+    <string name="skip_title">تخطي هذه المهمة؟</string>
+    <string name="skip_body">ستخسر نقطتين، أو ما تبقى لديك إن كان أقل، وتعود سلسلة هذه المهمة إلى 0.</string>
+    <string name="postpone_title">تأجيل المهمة</string>
+    <string name="postpone_body">تتوقف المهمة مؤقتًا وتتأخر نهايتها بالمدة نفسها. لن تخسر نقاطًا وستبقى السلسلة. إذا وصل التأجيل إلى المهمة التالية فستبدأ متأخرة لكنها تنتهي في موعدها.</string>
+    <string name="emergency_title">إيقاف طارئ</string>
+    <string name="emergency_body">تُرفع كل قيود TaskLock فورًا. لن تخسر نقاطًا وستبقى سلسلتك. لن تُحتسب المهمة مكتملة ولا يمكن استئنافها اليوم.</string>
+    <string name="emergency_confirm">حرّر هاتفي</string>
+    <string name="msg_completed">أحسنت! النقاط المضافة: %1$d</string>
+    <string name="msg_skipped">تم تخطي المهمة. النقاط المخصومة: %1$d</string>
+    <string name="msg_postponed">أُجِّلت حتى %1$s</string>
+    <string name="msg_emergency">رُفعت القيود ولم تُخصم أي نقاط.</string>
+    <string name="msg_achievement">إنجاز جديد: %1$s</string>
+    <string name="msg_already">سُجلت هذه المهمة من قبل.</string>
+    <string name="msg_started">بدأت المهمة. بالتوفيق!</string>
+    <string name="msg_not_allowed">هذا غير ممكن لهذه المهمة الآن.</string>
+
+    <!-- المراجعة والتركيز -->
+    <string name="review_title">مراجعة نهاية اليوم</string>
+    <string name="review_still_open">لم تنتهِ بعد</string>
+    <string name="focus_title">مؤقت التركيز</string>
+    <string name="focus_body">عدّ تنازلي بسيط يساعدك على التركيز. لا تُحتسب أي مهمة مكتملة عند انتهائه، فالقرار لك.</string>
+    <string name="focus_task">المهمة الحالية: %1$s</string>
+    <string name="focus_start">بدء المؤقت</string>
+    <string name="focus_stop">إيقاف المؤقت</string>
+    <string name="focus_done_title">انتهى وقت التركيز</string>
+    <string name="focus_done_body">إذا أنهيت مهمتك فافتح TaskLock وسجّل إكمالها.</string>
+
+    <!-- الإحصاءات -->
+    <string name="points_history">سجل النقاط</string>
+    <string name="points_rules">تُحدد النقاط حسب الوضع والمدة المخططة. المرن: 1. المتوسط: 2، أو 5 من 60 دقيقة فأكثر. الصارم: 7، أو 10 من 60 دقيقة فأكثر. تخطي المهمة يخصم نقطتين. انتهاء الوقت وحده لا يخصم شيئًا. لا ينزل رصيدك عن 0 أبدًا.</string>
+    <string name="penalty_reduced">الخصم المقرر %1$d، والمخصوم فعلًا %2$d لأن الرصيد كان قليلًا</string>
+    <string name="balance_after">الرصيد بعدها: %1$d</string>
+    <string name="stat_balance">الرصيد الحالي</string>
+    <string name="stat_lifetime">مجموع النقاط المكتسبة</string>
+    <string name="stat_deducted">مجموع النقاط المخصومة</string>
+    <string name="stat_performance">الأداء</string>
+    <string name="stat_last_7_days">آخر 7 أيام</string>
+    <string name="stat_results">النتائج</string>
+    <string name="stat_streaks">السلاسل حسب المهمة</string>
+    <string name="stat_longest_overall">أطول سلسلة</string>
+    <string name="stat_streak_history">السلاسل السابقة</string>
+    <string name="streak_line">الحالية: %1$d · الأطول: %2$d</string>
+    <string name="rate">%1$d%% (%2$d من %3$d)</string>
+    <string name="period_week">هذا الأسبوع</string>
+    <string name="period_30_days">30 يومًا</string>
+    <string name="period_month">الشهر</string>
+    <string name="calendar_title">تقويم الإنجاز</string>
+    <string name="calendar_legend">كلما زادت قوة اللون زادت المهام المكتملة. اضغط على يوم لعرض تفاصيله.</string>
+    <string name="calendar_month">الشهر كاملًا</string>
+    <string name="calendar_weeks">حسب الأسبوع</string>
+    <string name="month_previous">الشهر السابق</string>
+    <string name="month_next">الشهر التالي</string>
+
+    <!-- الإنجازات -->
+    <string name="achievements_title">الإنجازات</string>
+    <string name="challenges_title">تحديات الأسبوع</string>
+    <string name="challenges_body">تبدأ من جديد كل أسبوع.</string>
+    <string name="challenge_ten">أكمل 10 مهام</string>
+    <string name="challenge_perfect_days">أنهِ 3 أيام مثالية</string>
+    <string name="challenge_no_slip">أكمل 5 مهام دون تخطٍّ أو تفويت</string>
+    <string name="unlocked_on">تحقق في %1$s</string>
+    <string name="ach_first_task">الخطوة الأولى</string>
+    <string name="ach_first_task_body">أكمل مهمتك الأولى.</string>
+    <string name="ach_ten_tasks">انطلاقة</string>
+    <string name="ach_ten_tasks_body">أكمل 10 مهام.</string>
+    <string name="ach_fifty_tasks">يُعتمد عليه</string>
+    <string name="ach_fifty_tasks_body">أكمل 50 مهمة.</string>
+    <string name="ach_hundred_tasks">المئة</string>
+    <string name="ach_hundred_tasks_body">أكمل 100 مهمة.</string>
+    <string name="ach_streak_3">بداية جيدة</string>
+    <string name="ach_streak_3_body">أكمل المهمة نفسها 3 مرات متتالية.</string>
+    <string name="ach_streak_7">عادة تتكوّن</string>
+    <string name="ach_streak_7_body">أكمل المهمة نفسها 7 مرات متتالية.</string>
+    <string name="ach_streak_30">لا يتزعزع</string>
+    <string name="ach_streak_30_body">أكمل المهمة نفسها 30 مرة متتالية.</string>
+    <string name="ach_perfect_day">يوم مثالي</string>
+    <string name="ach_perfect_day_body">أكمل كل مهام يوم واحد.</string>
+    <string name="ach_perfect_week">سبعة أيام مثالية</string>
+    <string name="ach_perfect_week_body">حقق 7 أيام مثالية في المجموع.</string>
+    <string name="ach_strict_10">إرادة حديدية</string>
+    <string name="ach_strict_10_body">أكمل 10 مهام في الوضع الصارم.</string>
+    <string name="ach_points_500">خمسمئة</string>
+    <string name="ach_points_500_body">اكسب 500 نقطة في المجموع.</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_general">عام</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_default_mode">وضع الالتزام الافتراضي</string>
+    <string name="settings_confirm">تأكيد الإكمال</string>
+    <string name="settings_confirm_body">طلب تأكيد صادق قبل احتساب المهمة مكتملة.</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_sound">الصوت</string>
+    <string name="settings_sound_body">يستخدم صوت الإشعارات الافتراضي في هاتفك ومستوى صوته.</string>
+    <string name="settings_vibration">الاهتزاز</string>
+    <string name="settings_system_notifications">إعدادات الإشعارات في أندرويد</string>
+    <string name="settings_system_notifications_body">الأهمية والصوت واستثناءات عدم الإزعاج</string>
+    <string name="settings_review">تذكير نهاية اليوم</string>
+    <string name="settings_review_body">إشعار صامت واحد بنتائج اليوم.</string>
+    <string name="settings_review_time">وقت التذكير</string>
+    <string name="settings_restrictions">تقييد التطبيقات</string>
+    <string name="settings_data">بياناتك</string>
+    <string name="issue_blocked">الإشعارات محظورة في أندرويد، لذلك لا يمكن أن تظهر التذكيرات.</string>
+    <string name="issue_channel_blocked">فئة تذكيرات المهام متوقفة في إعدادات أندرويد.</string>
+    <string name="issue_dnd">وضع عدم الإزعاج مفعّل، لذلك قد تكون التذكيرات مخفية أو صامتة.</string>
+    <string name="issue_sound_off">صوت تذكيرات المهام متوقف في إعدادات أندرويد.</string>
+    <string name="issue_ringer">هاتفك على الوضع الصامت أو الاهتزاز، لذلك لن تسمع صوتًا.</string>
+    <string name="issue_volume">مستوى صوت الإشعارات صفر.</string>
+    <string name="reset_title">إعادة ضبط الإحصاءات والمهام</string>
+    <string name="reset_subtitle">يحذف كل المهام والسجل والنقاط والسلاسل</string>
+    <string name="reset_body">سيُحذف نهائيًا:\n• كل المهام، ومنها المتكررة والقادمة والمهمة الجارية الآن\n• السجل كاملًا وكل الإحصاءات\n• النقاط والسلاسل والإنجازات وسجلات فترات الاستراحة\n\nستُلغى كل التذكيرات ويتوقف حظر التطبيقات. لا يمكن التراجع عن ذلك. أنشئ نسخة احتياطية أولًا إذا كنت قد تحتاج هذه البيانات.\n\nتبقى اللغة والإعدادات والتطبيقات المقيّدة وحسابك المحلي.</string>
+    <string name="reset_confirm">حذف كل شيء</string>
+    <string name="reset_done">حُذفت كل المهام والإحصاءات</string>
+
+    <!-- الأذونات -->
+    <string name="permissions_title">الأذونات</string>
+    <string name="permissions_all">كل الأذونات المطلوبة ممنوحة</string>
+    <string name="permissions_missing">هناك إذن ناقص</string>
+    <string name="permissions_intro">يعمل TaskLock دون هذه الأذونات ولكن بإمكانات أقل. تعرض هذه الصفحة ما يبلّغ به أندرويد الآن.</string>
+    <string name="perm_granted">مسموح</string>
+    <string name="perm_missing">لا يعمل بعد</string>
+    <string name="perm_optional">اختياري</string>
+    <string name="perm_allow">سماح</string>
+    <string name="perm_notifications">الإشعارات</string>
+    <string name="perm_notifications_body">لإعلامك ببدء المهمة. من دونه لن تصلك تذكيرات.</string>
+    <string name="perm_alarms">المنبهات والتذكيرات</string>
+    <string name="perm_alarms_body">لبدء المهام وإنهائها في الدقيقة المحددة. من دونه قد يؤخرها أندرويد عدة دقائق أو أكثر.</string>
+    <string name="perm_accessibility">حظر التطبيقات (خدمة إمكانية الوصول)</string>
+    <string name="perm_accessibility_body">لملاحظة فتح تطبيق مقيّد أثناء المهمة وتغطيته. ويغلق أيضًا صفحة «معلومات التطبيق» أثناء المهمة حتى لا يُوقف TaskLock إجباريًا، ويعرض زر بدء المهمة عند عودتك إلى الهاتف. من دونه لا يُحظر أي تطبيق.</string>
+    <string name="perm_accessibility_withdraw">سحب الموافقة</string>
+    <string name="perm_accessibility_not_running">الخدمة مفعّلة لكن أندرويد لا يشغّلها. أوقفها ثم فعّلها من جديد.</string>
+    <string name="perm_review_allow">اقرأ ثم قرّر</string>
+    <string name="perm_open_accessibility">فتح إعدادات إمكانية الوصول</string>
+    <string name="perm_restricted_settings">إذا ظهرت رسالة «إعداد محظور»: افتح معلومات التطبيق، واضغط قائمة ⋮، ثم اختر «السماح بالإعدادات المحظورة» وحاول مجددًا.</string>
+    <string name="perm_app_info">فتح معلومات التطبيق</string>
+    <string name="perm_battery">تحسين البطارية</string>
+    <string name="perm_battery_body">توقف بعض الهواتف التطبيقات في الخلفية لتوفير البطارية. إذا تأخر بدء المهام فاختر «بلا تحسين» أو «غير مقيّد» لتطبيق TaskLock. قد يوجد إعداد إضافي لتطبيقات الخلفية في هواتف سامسونج وشاومي وهواوي وغيرها.</string>
+    <string name="perm_battery_open">فتح إعدادات البطارية</string>
+    <string name="limits_title">ما لا يسمح به أندرويد</string>
+    <string name="limits_body">• يعمل الحظر فقط ما دامت خدمة إمكانية الوصول تعمل. يمكنك إيقافها من أندرويد في أي وقت ولا يستطيع TaskLock منع ذلك. لا يسمح أندرويد بأكثر من ذلك إلا لجهاز مُدار (Device Owner)، وهذا يتطلب إعادة ضبط المصنع.\n• قد يظهر التطبيق المقيّد لحظة قبل تغطيته.\n• إذا فرضت إيقاف TaskLock فلن يشغّل أندرويد أي جزء منه حتى تفتحه من جديد.\n• قد تتأخر المنبهات في وضع توفير البطارية أو من دون إذن المنبهات.\n• إذا لم يتمكن TaskLock من العمل أثناء مهمة، تُسجل كعطل تقني دون أي خصم.\n• لا تُحظر أبدًا تطبيقات الهاتف والرسائل والطوارئ والإعدادات والشاشة الرئيسية ولوحة المفاتيح والمنبه. الاستثناء الوحيد هو صفحة «معلومات التطبيق» لكل التطبيقات، فهي مغلقة أثناء مهمة تقيّد التطبيقات وتعود في الاستراحة وبعد المهمة. مكالمات الإنترنت داخل تطبيق مقيّد تُحظر، فلا تقيّد تطبيقًا تحتاجه للمكالمات.</string>
+    <string name="disclosure_title">كيف يستخدم TaskLock إمكانية الوصول</string>
+    <string name="disclosure_body">يطلب TaskLock استخدام خدمة إمكانية الوصول في أندرويد لغرض واحد: حظر التطبيقات التي تختارها أثناء المهمة الجارية.\n\nما يستخدمه: اسم التطبيق الذي ينتقل إلى الواجهة، واسم النوافذ الظاهرة على الشاشة ومكانها. الثاني ضروري لتغطية تطبيق مقيّد في نافذة منبثقة أو شاشة مقسومة.\n\nما يجب أن تعرفه: لا يعطي أندرويد قائمة النوافذ إلا مع القدرة التقنية على قراءة محتواها. لا يستخدم TaskLock هذه القدرة، ولا يقرأ أبدًا النصوص أو الرسائل أو كلمات المرور أو ما تكتبه.\n\nما يحدث لهذه المعلومات: تُقارن الأسماء والأماكن بقائمتك في الذاكرة فقط. لا يُحفظ شيء ولا يُرسل شيء، وليس لدى TaskLock إذن للإنترنت.\n\nأثناء مهمة تقيّد التطبيقات تغلق الخدمة أيضًا صفحة «معلومات التطبيق» لكل التطبيقات، حتى لا يُوقف TaskLock إجباريًا. تتعرف عليها من اسم الشاشة فقط.\n\nإذا حان وقت مهمة والهاتف مقفل، تفتح الخدمة TaskLock عند فتح القفل ليظهر زر بدء المهمة.\n\nيمكنك سحب الموافقة في أي وقت من هنا أو من إعدادات أندرويد. إذا كانت الخدمة متوقفة فاختر TaskLock في الصفحة التالية ثم فعّله.</string>
+    <string name="disclosure_agree">أوافق</string>
+    <string name="disclosure_decline">لا، شكرًا</string>
+    <string name="accessibility_label">حظر التطبيقات في TaskLock</string>
+    <string name="accessibility_summary">يحظر التطبيقات التي اخترتها أثناء المهمة</string>
+    <string name="accessibility_description">أثناء المهمة الجارية يستخدم TaskLock هذه الخدمة لمعرفة التطبيق الذي في الواجهة والنوافذ الظاهرة، ويغطي التطبيقات التي اخترت تقييدها. لا يقرأ النصوص أو كلمات المرور، ولا يحفظ شيئًا ولا يرسله. لا تُحظر أبدًا المكالمات الهاتفية والطوارئ والإعدادات، ما عدا صفحة «معلومات التطبيق» التي تُغلق أثناء المهمة.</string>
+
+    <!-- التطبيقات المقيّدة -->
+    <string name="apps_title">التطبيقات المقيّدة</string>
+    <string name="apps_subtitle">اختر ما يُحظر أثناء المهام</string>
+    <string name="apps_intro">تُحظر هذه التطبيقات فقط أثناء مهمة جارية مفعّل فيها التقييد. لا تظهر هنا تطبيقات الهاتف والرسائل والطوارئ والإعدادات والشاشة الرئيسية ولوحة المفاتيح والمنبه لأنها لا تُحظر أبدًا.</string>
+    <string name="apps_not_enforced">الحظر لا يعمل بعد لأن هناك إذنًا ناقصًا.</string>
+    <string name="app_info_closed">معلومات التطبيق مغلقة حتى تنتهي المهمة</string>
+    <string name="apps_locked">توجد مهمة جارية، لذلك هذه القائمة مقفلة حتى تنتهي.</string>
+    <string name="apps_all">تقييد كل التطبيقات المعروضة</string>
+    <string name="apps_all_body">يشمل التطبيقات التي تثبتها لاحقًا. أوقف أي تطبيق تحتاجه، مثل الصحة أو البنك أو الخرائط.</string>
+    <string name="apps_search">البحث عن تطبيق</string>
+    <string name="apps_none">لم يُعثر على تطبيقات.</string>
+    <string name="block_title">تطبيق %1$s مقيّد الآن</string>
+    <string name="block_task">مهمتك الحالية: %1$s</string>
+    <string name="block_open_task">فتح مهمتي</string>
+    <string name="block_home">الشاشة الرئيسية</string>
+    <string name="block_calls">المكالمات الهاتفية والطوارئ متاحة دائمًا.</string>
+
+    <!-- الحساب -->
+    <string name="account_title">الحساب المحلي</string>
+    <string name="account_subtitle">اختياري ويبقى على هذا الهاتف</string>
+    <string name="account_intro">الحساب اختياري. يضيف اسمك إلى TaskLock ويوجد على هذا الهاتف فقط. تحمي كلمة المرور تغييرات الحساب، لكنها لا تقفل التطبيق ولا تشفّر مهامك، ولا يمكن استعادتها إذا نسيتها.</string>
+    <string name="account_create">إنشاء حساب</string>
+    <string name="account_change_name">تغيير الاسم</string>
+    <string name="account_change_password">تغيير كلمة المرور</string>
+    <string name="account_delete">حذف الحساب</string>
+    <string name="account_delete_body">يُحذف الاسم وكلمة المرور فقط. تبقى مهامك ونقاطك وسجلك.</string>
+    <string name="account_saved">حُدِّث الحساب</string>
+    <string name="account_bad_username">يجب أن يتكون الاسم من 2 إلى 30 حرفًا.</string>
+    <string name="account_weak_password">يجب ألا تقل كلمة المرور عن 8 أحرف.</string>
+    <string name="account_wrong_password">كلمة المرور غير صحيحة.</string>
+    <string name="account_none">لا يوجد حساب.</string>
+    <string name="account_exists">يوجد حساب بالفعل.</string>
+    <string name="field_username">الاسم</string>
+    <string name="field_password">كلمة المرور</string>
+    <string name="field_password_repeat">أعد كتابة كلمة المرور</string>
+    <string name="field_current_password">كلمة المرور الحالية</string>
+    <string name="field_new_password">كلمة المرور الجديدة</string>
+    <string name="passwords_differ">كلمتا المرور غير متطابقتين.</string>
+    <string name="password_show">إظهار كلمة المرور</string>
+    <string name="password_hide">إخفاء كلمة المرور</string>
+
+    <!-- النسخ الاحتياطي -->
+    <string name="backup_title">النسخ الاحتياطي والاستعادة</string>
+    <string name="backup_subtitle">احفظ بياناتك أو استعدها</string>
+    <string name="backup_intro">أنت تختار مكان حفظ الملفات. لا يرفع TaskLock أي شيء.</string>
+    <string name="backup_encrypted">نسخة احتياطية مشفّرة</string>
+    <string name="backup_encrypted_body">تحتوي على كل شيء وتحميها كلمة مرور تختارها. لا يمكن فتح الملف من دونها.</string>
+    <string name="backup_create">إنشاء نسخة</string>
+    <string name="backup_password_title">كلمة مرور النسخة</string>
+    <string name="backup_password_body">اكتبها في مكان آمن، فلا يمكن استعادتها.</string>
+    <string name="backup_ready">ملفك جاهز</string>
+    <string name="backup_choose_place">اختر مكان الحفظ</string>
+    <string name="backup_saved">حُفظ الملف.</string>
+    <string name="backup_wrong_password">كلمة المرور خاطئة أو الملف تالف.</string>
+    <string name="backup_invalid">هذا ليس ملف TaskLock صالحًا. لم يتغير شيء.</string>
+    <string name="backup_task_running">توجد مهمة جارية أو مؤجلة. استعد بياناتك بعد انتهائها.</string>
+    <string name="backup_failed">تعذرت قراءة الملف أو كتابته. لم يتغير شيء.</string>
+    <string name="export_title">تصدير البيانات</string>
+    <string name="export_body">ملف JSON قابل للقراءة يضم مهامك وسجلك وإعداداتك، دون حسابك المحلي.</string>
+    <string name="export_warning">هذا الملف غير مشفّر. يستطيع كل من يفتحه قراءة مهامك وملاحظاتك.</string>
+    <string name="export_create">إنشاء ملف التصدير</string>
+    <string name="restore_title">استعادة أو استيراد</string>
+    <string name="restore_body">يفتح نسخة احتياطية أو ملف تصدير. سترى محتواه قبل أن يتغير أي شيء.</string>
+    <string name="restore_choose">اختيار ملف</string>
+    <string name="restore_password_title">هذه النسخة مشفّرة</string>
+    <string name="restore_confirm_title">استبدال البيانات الحالية؟</string>
+    <string name="restore_confirm_body">تاريخ الملف: %1$s\nالمهام: %2$d\nسجلات التاريخ: %3$d\nالنقاط: %4$d\n\nسيُستبدل كل ما في TaskLock حاليًا. للاحتفاظ به أنشئ نسخة احتياطية أولًا.</string>
+    <string name="restore_confirm">استبدال</string>
+    <string name="restore_done">استُعيدت بياناتك.</string>
+
+    <!-- حول التطبيق -->
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_body">يساعدك TaskLock على تنظيم يومك والوفاء بوعدك لنفسك. يعمل بالكامل دون إنترنت.</string>
+    <string name="about_rules_title">طريقة الاحتساب</string>
+    <string name="about_rules">• تعتمد النقاط على الوضع والمدة المخططة. المرن: 1. المتوسط: 2، أو 5 من 60 دقيقة فأكثر. الصارم: 7، أو 10 من 60 دقيقة فأكثر.\n• متخطاة: تُخصم نقطتان دون النزول عن 0، وتعود سلسلة تلك المهمة إلى 0.\n• التأجيل وفترة الاستراحة والإيقاف الطارئ والعطل التقني: لا تتغير النقاط وتبقى السلسلة.\n• إذا انتهى الوقت ولم تُكمل المهمة، تبقى جارية ومتأخرة ويستمر الحظر حتى تُكملها، أو تتخطاها إذا سمح الوضع. لا تُحسب مكتملة أو فائتة من تلقاء نفسها، ولا يغيّر الوقت الإضافي المكافأة.\n• تُنفذ المهام واحدة بعد الأخرى. لا تبدأ التالية قبل حسم الحالية، وتنتهي في موعدها الأصلي. إذا مر وقتها كله قبل أن تبدأ، تظهر «انتهى وقتها» وتنتظر قرارك.\n• إذا حان وقت مهمة والهاتف مقفل، تبدأ عندما تضغط «ابدأ المهمة».\n• السلسلة اليومية: بعد حسم كل مهام اليوم تحتاج إلى إكمال 75% مع المهام المرنة و90% مع المتوسطة و100% مع الصارمة. إذا اختلفت الأوضاع في اليوم يُطبق الأشد. لا يُحسب الإيقاف الطارئ ولا العطل التقني، والأيام الخالية من المهام لا تغيّر شيئًا.\n• يعتمد مستواك على مجموع النقاط المكتسبة، لذلك لا تخفضه الخصومات.</string>
+    <string name="privacy_title">الخصوصية</string>
+    <string name="privacy_body">يبقى كل شيء على هذا الهاتف. ليس لدى TaskLock إذن للإنترنت ولا إعلانات ولا أدوات تحليل ولا حساب سحابي، والنسخ السحابي من أندرويد متوقف له.\n\nالمحفوظ على هذا الهاتف: مهامك وسجلك ونقاطك وملاحظاتك وإعداداتك وقائمة التطبيقات المقيّدة، وحسابك المحلي إن أنشأته. لا تُحفظ كلمة المرور إلا كبصمة مشفّرة مع قيمة عشوائية.\n\nخدمة إمكانية الوصول: تُستخدم فقط لمعرفة التطبيق الذي ينتقل إلى الواجهة أثناء الحظر. لا يُحفظ اسم التطبيق ولا يُشارك.\n\nالتطبيقات المثبتة: تُقرأ القائمة لتختار منها ما تريد تقييده، ولا تغادر الهاتف.\n\nالنسخ الاحتياطية وملفات التصدير ملفات تحفظها حيث تريد. ملف التصدير غير مشفّر.\n\nإلغاء تثبيت TaskLock يحذف كل بياناته. أنشئ نسخة احتياطية أولًا إذا أردت الاحتفاظ بها.</string>
+
+    <!-- الإشعارات -->
+    <string name="channel_tasks">تذكيرات المهام</string>
+    <string name="channel_tasks_description">قبل بدء المهمة وعند بدئها وقبل نهايتها، وعند انتهاء مؤقت التركيز</string>
+    <string name="channel_info">النتائج</string>
+    <string name="channel_info_description">رسائل صامتة عن المهام التي انتهى وقتها قبل أن تبدأ ومراجعة نهاية اليوم</string>
+    <string name="notification_started_body">حان الوقت. أكملها قبل %1$s.</string>
+    <string name="notification_overdue_body">انتهى وقتها وما زالت جارية. افتح TaskLock لتحسمها.</string>
+    <string name="notification_awaiting_body">حان وقت هذه المهمة. اضغط «ابدأ المهمة» عندما تكون جاهزًا.</string>
+    <string name="notification_expired_body">انتهى وقتها قبل أن تبدأ. لم يُخصم شيء، والقرار لك.</string>
+    <string name="notification_technical_body">لم يتمكن TaskLock من العمل أثناء هذه المهمة. لم تُخصم أي نقاط.</string>
+    <string name="notification_review_body">مكتملة: %1$d · متخطاة: %2$d · فائتة: %3$d</string>
+    <string name="discard_title">تجاهل التغييرات؟</string>
+    <string name="discard_body">لم تُحفظ تغييراتك على هذه المهمة بعد.</string>
+    <string name="discard_confirm">تجاهل</string>
+    <string name="discard_keep">متابعة التعديل</string>
+
+    <!-- الإصدار 1.1 -->
+    <plurals name="reward">
+        <item quantity="zero">مكافأة الإكمال: %d نقطة</item>
+        <item quantity="one">مكافأة الإكمال: نقطة واحدة</item>
+        <item quantity="two">مكافأة الإكمال: نقطتان</item>
+        <item quantity="few">مكافأة الإكمال: %d نقاط</item>
+        <item quantity="many">مكافأة الإكمال: %d نقطة</item>
+        <item quantity="other">مكافأة الإكمال: %d نقطة</item>
+    </plurals>
+    <string name="reward_hint">تُحدد تلقائيًا حسب الوضع والمدة المخططة.</string>
+    <string name="reminder_off">متوقف</string>
+    <string name="field_reminder">تذكير قبل الموعد النهائي</string>
+    <string name="field_reminder_body">إشعار واحد قبل انتهاء المهمة. للمهام الأطول من 60 دقيقة فقط.</string>
+    <string name="settings_upcoming">تذكير قبل المهمة التالية</string>
+    <string name="settings_upcoming_body">إشعار واحد قبل بدء المهمة، فقط عندما لا توجد مهمة أخرى جارية.</string>
+    <string name="notification_deadline_body">اقترب الموعد النهائي. أكملها قبل %1$s.</string>
+    <string name="notification_upcoming_body">تبدأ مهمتك التالية عند %1$s.</string>
+    <string name="action_break">فترة استراحة</string>
+    <string name="break_body">تُفتح التطبيقات المقيّدة للمدة التي تختارها، ثم يعود الحظر من تلقاء نفسه. تستمر المهمة أثناء ذلك.</string>
+    <string name="break_start">بدء الاستراحة</string>
+    <string name="break_end">إنهاء الاستراحة الآن</string>
+    <string name="break_running">استراحة، الوقت المتبقي: %1$s</string>
+    <string name="break_left">المتبقي: %1$s من %2$s</string>
+    <string name="break_left_dialog">المتبقي لهذه المهمة: %1$s</string>
+    <string name="break_used">الاستراحة المستخدمة: %1$s من %2$s</string>
+    <string name="break_used_up">استُهلكت فترة الاستراحة كاملة (%1$s).</string>
+    <string name="msg_break_started">بدأت الاستراحة. التطبيقات المقيّدة مفتوحة.</string>
+    <string name="msg_break_ended">انتهت الاستراحة. عادت القيود.</string>
+    <string name="waiting_body">تنتظر انتهاء المهمة السابقة. لا يتغير موعدها النهائي.</string>
+    <string name="day_streak_title">السلسلة اليومية</string>
+    <string name="day_completion">من مهام اليوم مكتملة</string>
+    <string name="day_streak_current">السلسلة اليومية الحالية</string>
+    <string name="day_streak_longest">أطول سلسلة يومية</string>
+    <string name="day_status_empty">لا توجد مهام محتسبة اليوم، لذلك تبقى السلسلة كما هي.</string>
+    <string name="day_status_open">تُحسم النتيجة بعد إكمال كل مهام اليوم أو تخطيها.</string>
+    <string name="day_status_reached">احتُسب اليوم ضمن سلسلتك.</string>
+    <string name="day_status_failed">لم يصل اليوم إلى النسبة المطلوبة.</string>
+    <string name="day_result_line">اكتمل %1$d%%، والمطلوب %2$d%% (%3$s)</string>
+    <string name="day_streak_rules" formatted="false">المطلوب: 75% للمرن و90% للمتوسط و100% للصارم. إذا اختلفت الأوضاع في اليوم يُطبق الأشد.</string>
+    <string name="block_patch">مقيّد أثناء مهمتك. أغلق هذه النافذة.</string>
+
+    <!-- الإصدار 1.1.2 -->
+    <string name="action_start">ابدأ المهمة</string>
+    <string name="awaiting_body">حان وقت هذه المهمة ولم تكن تستخدم الهاتف. تبدأ عندما تضغط الزر.</string>
+    <string name="awaiting_left">المتبقي %1$s، تنتهي عند %2$s</string>
+    <string name="overtime">وقت إضافي: %1$s</string>
+    <string name="overdue_body">انتهى الوقت المخطط وما زالت المهمة جارية. لن تبدأ المهمة التالية قبل أن تحسم هذه.</string>
+    <string name="expired_body">انتهى وقتها قبل أن تبدأ، ولم يُخصم أي شيء. إذا أنجزتها فسجّل إكمالها.</string>
+    <string name="scheduled_range">الموعد الأصلي: %1$s – %2$s</string>
+    <string name="detail_started">بدأت فعليًا: %1$s</string>
+    <string name="detail_finished">حُسمت: %1$s</string>
+    <string name="block_overdue">انتهى الوقت المخطط. يبقى التطبيق مقيّدًا حتى تحسم المهمة.</string>
+    <string name="garden_seedling">نبتتك: شتلة صغيرة خرجت من التربة</string>
+    <string name="garden_young_plant">نبتتك: نبتة تنمو بأوراق أكثر</string>
+    <string name="garden_sturdy_plant">نبتتك: نبتة قوية لها ساق وفروع</string>
+    <string name="garden_young_tree">نبتتك: شجرة فتية</string>
+    <string name="garden_large_tree">نبتتك: شجرة كبيرة مورقة</string>
+    <string name="garden_garden">حديقتك: شجرة كبيرة حولها طيور وعشب وزهور</string>
+    <string name="perm_windows">النوافذ المنبثقة والشاشة المقسومة</string>
+    <string name="perm_windows_body">يغطي أيضًا التطبيق المقيّد الذي يبقى ظاهرًا في نافذة منبثقة أو نصف الشاشة. يحتاج ذلك إلى قائمة النوافذ الظاهرة.</string>
+</resources>
