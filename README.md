@@ -43,6 +43,7 @@ The ready APK is `release/TaskLock-1.1.3.apk` (signed, minified). It updates eve
 | Alarms and reminders | Start and end tasks on the minute | Android may delay them |
 | Accessibility service | Notice a restricted app opening and cover it | No app is blocked |
 | Battery optimisation (optional) | Fewer delays on some phones | Tasks may start late |
+| Notification access (optional, 1.2.1) | Snooze notifications of restricted apps during a task, so nobody replies from the shade | Notifications and their reply buttons stay usable during tasks |
 
 On Android 13 and newer, an APK installed by hand may show "Restricted setting" for accessibility. Open App info,
 tap the ⋮ menu, choose "Allow restricted settings", and try again.
@@ -158,6 +159,15 @@ and lifts restrictions. Language, settings, restricted apps and the local accoun
   Permissions page. The page is recognised by its class name (`InstalledAppDetails`), so it applies to the pages of all
   apps. It is free during a break and once the task is resolved. Phones with another App info screen and the way through
   Settings > Apps may not be covered.
+- **Apps per task (1.2.1).** In the task editor, when "Restrict apps" is on, a task uses either the apps in the settings
+  (the default, and every task from before 1.2.1) or its own list, chosen with icons and names. A task's own list
+  replaces the settings list for that task only; the settings list is never changed. Only one task runs at a time, so
+  the running task alone decides what is blocked, and the next task brings its own rule.
+- **Notifications (1.2.1, optional).** With notification access, notifications of the apps the running task restricts
+  are snoozed in steps of up to 10 minutes and snoozed again while the restriction lasts, so a reply button cannot be
+  used. Calls, alarms, missed calls and ongoing notifications are never touched, nor are protected apps. Nothing is
+  hidden during a break or after the task is resolved; snoozed ones come back by themselves within 10 minutes. A
+  notification may flash for a moment before it is snoozed. Access can be revoked in Android's settings at any time.
 - The user can always turn the service off in Android settings. TaskLock does not try to prevent that. A real kiosk (Lock
   Task mode without a way out) is open only to a Device Owner, which needs a factory reset to set up.
 

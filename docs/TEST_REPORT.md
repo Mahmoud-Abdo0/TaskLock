@@ -1,5 +1,28 @@
 # Test report
 
+## Version 1.2.1 (version code 6), 2026-12-22
+
+Redesign (emerald dark theme) of home, schedule, tasks, statistics, settings, the running task card, overtime and the
+block screen; apps per task; optional notification snoozing. Texts, scoring, streaks, scheduling and the three modes are
+unchanged. Branch `redesign-1.2.1`; the original is `main`, tag `v1.1.3-original`.
+
+### Automated
+- 129 unit tests pass (Domain 21, Engine 53, Gallery 2, Garden 7, Screen 9, System 37). New: update from database 3
+  to 4 keeps tasks on the settings list; task apps saved, copied to occurrences, checked; task apps replace the settings
+  only for that task; backup format 4 keeps task apps and formats 1–3 still read; snooze rules (calls, alarms, ongoing,
+  protected apps, breaks, steps, overdue).
+- GalleryTest renders home, schedule, tasks, stats, settings, overtime and two block screens in Arabic (RTL) and English
+  (LTR) at 400×880 dp; reviewed by eye.
+- Lint (release): 0 errors.
+- Code review of `v1.1.3-original..redesign-1.2.1`: two problems fixed (snooze lasted until the planned end even after an
+  early release; privacy page did not mention notification access).
+
+### Real device (SM-X216B, Android 16)
+- 1.2.1 installed over 1.1.3 with the same key; database 3 → 4 migration ran with no error in logcat; app and
+  accessibility service running.
+- Not yet checked on the device (tablet locked): the new screens, the app picker, notification access and snoozing with
+  WhatsApp, the block screen in each mode.
+
 ## Version 1.1.3 (version code 5), 2026-12-19
 
 Change: in strict mode the Break Period is 5 minutes for every full hour and does not exist under one hour. Tasks that have not
