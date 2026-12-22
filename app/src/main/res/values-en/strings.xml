@@ -478,5 +478,5 @@
     <string name="error_no_apps">Choose at least one app, or use the apps from settings.</string>
     <string name="notification_access_label">TaskLock: hide notifications of restricted apps</string>
     <string name="perm_notification_access">Notification access</string>
-    <string name="perm_notification_access_body">Optional. While a task restricts apps, notifications from restricted apps are hidden so nobody can reply from them, and they come back at the task\'s end time. TaskLock does not read or keep their content, and never touches calls, alarms or protected apps.</string>
+    <string name="perm_notification_access_body">Optional. While a task restricts apps, notifications from restricted apps are hidden so nobody can reply from them, and they come back within 10 minutes once the restriction ends. TaskLock does not read or keep their content, and never touches calls, alarms or protected apps.</string>
 </resources>

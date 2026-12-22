@@ -20,8 +20,21 @@ unchanged. Branch `redesign-1.2.1`; the original is `main`, tag `v1.1.3-original
 ### Real device (SM-X216B, Android 16)
 - 1.2.1 installed over 1.1.3 with the same key; database 3 → 4 migration ran with no error in logcat; app and
   accessibility service running.
-- Not yet checked on the device (tablet locked): the new screens, the app picker, notification access and snoozing with
-  WhatsApp, the block screen in each mode.
+- Checked by hand on the device with two trial tasks (flexible, own list: WhatsApp only), both completed and deleted
+  afterwards (+2 points to the user's balance):
+  - New home, tasks, settings, permissions, editor and running-task screens render correctly in Arabic.
+  - App picker lists installed apps with icons and names (WhatsApp appears under its Arabic name); saving keeps the choice.
+  - Opening WhatsApp showed the block screen "تطبيق واتساب مقيّد الآن" with the task name, time left and the flexible
+    mode's emergency button. YouTube and MBWhatsApp, which are in the settings list, opened freely: the task's list
+    replaced the settings list.
+  - Notification access granted by the user. At the start of the task the WhatsApp notifications already in the shade
+    were snoozed (8, none left visible), each for under 10 minutes. A WhatsApp message sent during the task did not
+    appear; a call came through normally; Instagram and YouTube notifications stayed. After the first task was
+    completed, a new WhatsApp message was shown normally.
+  - Seen while testing: Android suspends TaskLock's accessibility service for about a second while `uiautomator dump`
+    runs, so the "setup incomplete" banner flashes during such dumps. This is caused by the test tool, not the app.
+- Not checked on the device: English UI, light theme, medium and strict lock screens, overtime screen, re-snoozing
+  when a snooze ends while the task still runs (covered by unit tests).
 
 ## Version 1.1.3 (version code 5), 2026-12-19
 
