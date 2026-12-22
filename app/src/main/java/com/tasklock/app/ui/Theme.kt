@@ -32,83 +32,87 @@ import androidx.core.view.WindowCompat
 import com.tasklock.app.data.ThemeChoice
 import com.tasklock.app.domain.OccurrenceState
 
-// Leaf greens, earth tones and warm neutrals, to match the plant on the home screen.
+// Emerald on near-black green, after the reference design of version 1.2.1. Light keeps the same greens.
 internal val LightColors = lightColorScheme(
-    primary = Color(0xFF2F6B3C),
+    primary = Color(0xFF0E7A4C),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFCFE8CB),
-    onPrimaryContainer = Color(0xFF0B2A12),
-    secondary = Color(0xFF7A5526),
+    primaryContainer = Color(0xFFC8F0DA),
+    onPrimaryContainer = Color(0xFF00271A),
+    secondary = Color(0xFF8A5A12),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFF3E0C0),
-    onSecondaryContainer = Color(0xFF2C1C05),
-    tertiary = Color(0xFF35626E),
+    secondaryContainer = Color(0xFFFFE0B5),
+    onSecondaryContainer = Color(0xFF2C1A00),
+    tertiary = Color(0xFF2F6A5E),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFCFE6EC),
-    onTertiaryContainer = Color(0xFF0A2229),
+    tertiaryContainer = Color(0xFFC9EEE4),
+    onTertiaryContainer = Color(0xFF02201A),
     error = Color(0xFFB3261E),
     onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFF9DEDC),
     onErrorContainer = Color(0xFF410E0B),
-    background = Color(0xFFF7F6EF),
-    onBackground = Color(0xFF1B1D18),
-    surface = Color(0xFFF7F6EF),
-    onSurface = Color(0xFF1B1D18),
-    surfaceVariant = Color(0xFFE2E4D8),
-    onSurfaceVariant = Color(0xFF454A40),
+    background = Color(0xFFF4F8F5),
+    onBackground = Color(0xFF151D18),
+    surface = Color(0xFFF4F8F5),
+    onSurface = Color(0xFF151D18),
+    surfaceVariant = Color(0xFFDCE6DF),
+    onSurfaceVariant = Color(0xFF45524A),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFFEFDF8),
-    surfaceContainer = Color(0xFFF0F0E6),
-    surfaceContainerHigh = Color(0xFFEAEADF),
-    surfaceContainerHighest = Color(0xFFE3E4D8),
-    outline = Color(0xFF717769),
-    outlineVariant = Color(0xFFC6CABB),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFEDF3EF),
+    surfaceContainerHigh = Color(0xFFE5EDE8),
+    surfaceContainerHighest = Color(0xFFDCE6DF),
+    outline = Color(0xFF6E7D74),
+    outlineVariant = Color(0xFFC9D6CE),
 )
 
 internal val DarkColors = darkColorScheme(
-    primary = Color(0xFF9CD49F),
-    onPrimary = Color(0xFF06391A),
-    primaryContainer = Color(0xFF1F5130),
-    onPrimaryContainer = Color(0xFFCDE8C9),
-    secondary = Color(0xFFE3C28E),
-    onSecondary = Color(0xFF40290A),
-    secondaryContainer = Color(0xFF5A4220),
-    onSecondaryContainer = Color(0xFFF3E0C0),
-    tertiary = Color(0xFFA3CDD8),
-    onTertiary = Color(0xFF05363F),
-    tertiaryContainer = Color(0xFF214E59),
-    onTertiaryContainer = Color(0xFFCFE6EC),
-    error = Color(0xFFF2B8B5),
-    onError = Color(0xFF601410),
-    errorContainer = Color(0xFF8C1D18),
-    onErrorContainer = Color(0xFFF9DEDC),
-    background = Color(0xFF11150F),
-    onBackground = Color(0xFFE1E4DA),
-    surface = Color(0xFF11150F),
-    onSurface = Color(0xFFE1E4DA),
-    surfaceVariant = Color(0xFF434840),
-    onSurfaceVariant = Color(0xFFC3C9BA),
-    surfaceContainerLowest = Color(0xFF0B0F0A),
-    surfaceContainerLow = Color(0xFF1A1F18),
-    surfaceContainer = Color(0xFF1E241C),
-    surfaceContainerHigh = Color(0xFF282E26),
-    surfaceContainerHighest = Color(0xFF333930),
-    outline = Color(0xFF8D9386),
-    outlineVariant = Color(0xFF434840),
+    primary = Color(0xFF2BD17E),
+    onPrimary = Color(0xFF00301B),
+    primaryContainer = Color(0xFF0F4A30),
+    onPrimaryContainer = Color(0xFFB5F5D2),
+    secondary = Color(0xFFF2A33A),
+    onSecondary = Color(0xFF3A2300),
+    secondaryContainer = Color(0xFF4A3212),
+    onSecondaryContainer = Color(0xFFFFDDB0),
+    tertiary = Color(0xFF7DD3C0),
+    onTertiary = Color(0xFF00382F),
+    tertiaryContainer = Color(0xFF134A3E),
+    onTertiaryContainer = Color(0xFFC2F2E5),
+    error = Color(0xFFF3B4B4),
+    onError = Color(0xFF5C1212),
+    errorContainer = Color(0xFF6E1F1F),
+    onErrorContainer = Color(0xFFFFDAD8),
+    background = Color(0xFF06120D),
+    onBackground = Color(0xFFE6F2EA),
+    surface = Color(0xFF06120D),
+    onSurface = Color(0xFFE6F2EA),
+    surfaceVariant = Color(0xFF1C3328),
+    onSurfaceVariant = Color(0xFFA1BBAD),
+    surfaceContainerLowest = Color(0xFF040B08),
+    surfaceContainerLow = Color(0xFF0D1F17),
+    surfaceContainer = Color(0xFF11271D),
+    surfaceContainerHigh = Color(0xFF163024),
+    surfaceContainerHighest = Color(0xFF1C3A2C),
+    outline = Color(0xFF5E7A6B),
+    outlineVariant = Color(0xFF1F3D2F),
 )
 
 private val AppTypography = Typography().run {
     copy(
-        headlineMedium = headlineMedium.copy(fontWeight = FontWeight.SemiBold),
+        displaySmall = displaySmall.copy(fontWeight = FontWeight.Bold),
+        headlineLarge = headlineLarge.copy(fontWeight = FontWeight.Bold),
+        headlineMedium = headlineMedium.copy(fontWeight = FontWeight.Bold),
+        headlineSmall = headlineSmall.copy(fontWeight = FontWeight.SemiBold),
         titleLarge = titleLarge.copy(fontWeight = FontWeight.SemiBold),
         titleMedium = titleMedium.copy(fontWeight = FontWeight.SemiBold),
     )
 }
 
 private val AppShapes = Shapes(
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 val LocalIsDark = staticCompositionLocalOf { false }
@@ -142,12 +146,12 @@ fun stateLook(state: OccurrenceState): StateLook {
     val dark = LocalIsDark.current
     return when (state) {
         OccurrenceState.PENDING -> StateLook(colors.surfaceContainerHighest, colors.onSurfaceVariant, Icons.Rounded.Schedule)
-        OccurrenceState.ACTIVE -> StateLook(colors.primary, colors.onPrimary, Icons.Rounded.Bolt)
+        OccurrenceState.ACTIVE -> StateLook(colors.primaryContainer, colors.onPrimaryContainer, Icons.Rounded.Bolt)
         OccurrenceState.AWAITING_START -> StateLook(colors.primaryContainer, colors.onPrimaryContainer, Icons.Rounded.PlayArrow)
-        OccurrenceState.OVERDUE -> StateLook(colors.secondary, colors.onSecondary, Icons.Rounded.Timelapse)
+        OccurrenceState.OVERDUE -> StateLook(colors.secondaryContainer, colors.onSecondaryContainer, Icons.Rounded.Timelapse)
         OccurrenceState.EXPIRED -> StateLook(colors.surfaceContainerHighest, colors.onSurface, Icons.Rounded.HourglassDisabled)
         OccurrenceState.POSTPONED -> StateLook(colors.secondaryContainer, colors.onSecondaryContainer, Icons.Rounded.Snooze)
-        OccurrenceState.COMPLETED -> StateLook(colors.tertiaryContainer, colors.onTertiaryContainer, Icons.Rounded.CheckCircle)
+        OccurrenceState.COMPLETED -> StateLook(colors.primary.copy(alpha = 0.18f), colors.primary, Icons.Rounded.CheckCircle)
         OccurrenceState.SKIPPED ->
             if (dark) StateLook(Color(0xFF4A3B5C), Color(0xFFEADCFB), Icons.Rounded.FastForward)
             else StateLook(Color(0xFFE9DFF5), Color(0xFF3B2A52), Icons.Rounded.FastForward)

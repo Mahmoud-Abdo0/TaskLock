@@ -47,6 +47,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasklock.app.R
+import com.tasklock.app.ui.ProgressRing
+import com.tasklock.app.ui.IconDisc
+import com.tasklock.app.ui.Figure
+import com.tasklock.app.ui.Accent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import com.tasklock.app.domain.Achievement
 import com.tasklock.app.domain.DailyStreak
 import com.tasklock.app.domain.DayTotals
@@ -105,6 +113,37 @@ private fun RateBar(label: String, totals: DayTotals) {
     }
 }
 
+/**
+ * Completion of each of the last seven days as a column. The percentage is written above each column and
+ * the day below it, so the chart never relies on colour or length alone. Days without tasks show no column.
+ */
+@Composable
+private fun WeekChart(days: List<DayTotals>) {
+    val context = LocalContext.current
+    val noData = stringResource(R.string.no_data)
+    Row(Modifier.fillMaxWidth().height(168.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
+        days.forEach { day ->
+            val name = Formats.dayName(context, LocalDate.ofEpochDay(day.epochDay).dayOfWeek)
+            val text = if (day.counted == 0) noData else stringResource(R.string.percent, day.percent)
+            Column(
+                Modifier.weight(1f).fillMaxHeight().clearAndSetSemantics { contentDescription = "$name: $text" },
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom,
+            ) {
+                if (day.counted > 0) {
+                    Text(text, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                    Box(
+                        Modifier.padding(top = 4.dp).fillMaxWidth(0.62f).fillMaxHeight((day.percent / 100f).coerceAtLeast(0.03f) * 0.72f)
+                            .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                            .background(Brush.verticalGradient(listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)))),
+                    )
+                }
+                Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+                Text(name, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+        }
+    }
+}
+
 @Composable
 fun StatsScreen(open: (String) -> Unit) {
     val context = LocalContext.current
@@ -114,7 +153,11 @@ fun StatsScreen(open: (String) -> Unit) {
         if (state == null) return@Page
         item {
             Panel {
-                CountLine(stringResource(R.string.stat_balance), state.profile.balance)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    IconDisc(Icons.Rounded.Paid, Accent.Amber)
+                    Text(stringResource(R.string.stat_balance), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Text(state.profile.balance.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+                }
                 CountLine(stringResource(R.string.stat_lifetime), state.profile.lifetimeEarned)
                 CountLine(stringResource(R.string.stat_deducted), state.profile.totalDeducted)
                 LevelProgress(state.profile.lifetimeEarned, DisciplineLevel.of(state.profile.lifetimeEarned))
@@ -141,6 +184,7 @@ fun StatsScreen(open: (String) -> Unit) {
         item {
             val byDay = state.days.associateBy { it.epochDay }
             Panel {
+                WeekChart((state.today - 6..state.today).map { day -> byDay[day] ?: DayTotals(day, 0, 0, 0) })
                 (state.today - 6..state.today).forEach { day ->
                     RateBar(Formats.dayName(context, LocalDate.ofEpochDay(day).dayOfWeek), byDay[day] ?: DayTotals(day, 0, 0, 0))
                 }
@@ -148,10 +192,14 @@ fun StatsScreen(open: (String) -> Unit) {
         }
         item { Section(stringResource(R.string.stat_results)) }
         item {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Panel(Modifier.weight(1f).fillMaxHeight()) { Figure(state.counts.completed.toString(), stringResource(R.string.state_completed), color = MaterialTheme.colorScheme.primary) }
+                Panel(Modifier.weight(1f).fillMaxHeight()) { Figure(state.counts.skipped.toString(), stringResource(R.string.state_skipped), color = Color(0xFFB79BE0)) }
+                Panel(Modifier.weight(1f).fillMaxHeight()) { Figure(state.counts.missed.toString(), stringResource(R.string.state_missed), color = Accent.Danger) }
+            }
+        }
+        item {
             Panel {
-                CountLine(stringResource(R.string.state_completed), state.counts.completed)
-                CountLine(stringResource(R.string.state_skipped), state.counts.skipped)
-                CountLine(stringResource(R.string.state_missed), state.counts.missed)
                 CountLine(stringResource(R.string.state_emergency), state.counts.emergency)
                 CountLine(stringResource(R.string.state_technical), state.counts.technical)
             }
@@ -196,12 +244,20 @@ private fun DayStreakPanel(state: StatsState) {
     val eligible = today?.let { it.counted + it.open } ?: 0
     val result = state.dayResults.firstOrNull { it.epochDay == state.today }
     Panel {
-        Text(
-            if (today == null || eligible == 0) stringResource(R.string.no_data)
-            else stringResource(R.string.percent, today.completed * 100 / eligible),
-            style = MaterialTheme.typography.displayMedium,
-        )
-        Body(stringResource(R.string.day_completion))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            val percent = if (today == null || eligible == 0) null else today.completed * 100 / eligible
+            ProgressRing((percent ?: 0) / 100f, 96.dp, 9.dp) {
+                Text(
+                    if (percent == null) stringResource(R.string.no_data) else stringResource(R.string.percent, percent),
+                    style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+                )
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.day_completion), style = MaterialTheme.typography.titleMedium)
+                CountLine(stringResource(R.string.day_streak_current), state.dayStreak.current)
+                CountLine(stringResource(R.string.day_streak_longest), state.dayStreak.longest)
+            }
+        }
         Body(
             stringResource(
                 when {
@@ -212,8 +268,6 @@ private fun DayStreakPanel(state: StatsState) {
                 },
             ),
         )
-        CountLine(stringResource(R.string.day_streak_current), state.dayStreak.current)
-        CountLine(stringResource(R.string.day_streak_longest), state.dayStreak.longest)
         state.dayResults.takeLast(7).reversed().forEach {
             ListRow(
                 Formats.shortDate(context, it.epochDay),

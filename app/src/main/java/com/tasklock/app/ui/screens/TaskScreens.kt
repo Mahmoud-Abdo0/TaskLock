@@ -56,6 +56,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasklock.app.R
+import com.tasklock.app.ui.Accent
+import com.tasklock.app.ui.ModeTag
+import com.tasklock.app.ui.PillShape
+import com.tasklock.app.ui.PillButton
+import androidx.compose.material3.FilterChipDefaults
 import com.tasklock.app.ui.LocalContainer
 import com.tasklock.app.restriction.InstalledApp
 import androidx.compose.runtime.remember
@@ -131,20 +136,18 @@ fun TasksScreen(app: AppViewModel, open: (String) -> Unit) {
     var deleting by rememberSaveable { mutableStateOf<Long?>(null) }
     Page(
         stringResource(R.string.tab_tasks),
-        floating = {
-            // Set explicitly: Android reported this button without a label on a real device.
-            val newTaskLabel = stringResource(R.string.task_new)
-            ExtendedFloatingActionButton(
-                onClick = { open("${Routes.EDITOR}/0") }, icon = { Icon(Icons.Rounded.Add, null) },
-                text = { Text(stringResource(R.string.task_new), Modifier.clearAndSetSemantics {}) },
-                modifier = Modifier.semantics { contentDescription = newTaskLabel },
-            )
-        },
+        floating = { PillButton(stringResource(R.string.task_new), Icons.Rounded.Add, { open("${Routes.EDITOR}/0") }) },
     ) {
         item {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TaskFilter.entries.forEach {
-                    FilterChip(selected = filter == it, onClick = { filter = it }, label = { Text(filterLabel(it)) })
+                    FilterChip(
+                        selected = filter == it, onClick = { filter = it }, label = { Text(filterLabel(it)) }, shape = PillShape,
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    )
                 }
             }
         }
@@ -188,21 +191,21 @@ private fun TaskCard(task: Task, onEdit: () -> Unit, onDelete: () -> Unit) {
     Panel(onClick = onEdit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(task.title, style = MaterialTheme.typography.titleMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(task.title, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
+                    ModeTag(task.mode)
+                }
                 if (task.description.isNotEmpty()) Body(task.description)
                 Body(
                     stringResource(
                         R.string.time_range, Formats.minuteOfDay(context, task.startMinute), Formats.minuteOfDay(context, task.endMinute),
                     ) + " · " + repeatText(task.schedule),
                 )
-                Body(
-                    stringResource(
-                        R.string.details_line, stringResource(task.mode.label), pluralStringResource(R.plurals.points, task.points, task.points),
-                    ),
-                )
+                // The mode is the tag beside the title.
+                Body(pluralStringResource(R.plurals.points, task.points, task.points))
             }
-            IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, stringResource(R.string.action_edit)) }
-            IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, stringResource(R.string.action_delete)) }
+            IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, stringResource(R.string.action_edit), tint = MaterialTheme.colorScheme.primary) }
+            IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, stringResource(R.string.action_delete), tint = Accent.Danger) }
         }
     }
 }

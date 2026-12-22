@@ -55,6 +55,14 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasklock.app.BuildConfig
 import com.tasklock.app.R
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Nightlight
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.TaskAlt
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Translate
 import com.tasklock.app.data.ThemeChoice
 import com.tasklock.app.domain.CommitmentMode
 import com.tasklock.app.restriction.InstalledApp
@@ -114,6 +122,7 @@ fun SettingsScreen(app: AppViewModel, open: (String) -> Unit) {
                 Choice(
                     stringResource(R.string.settings_language), AppLanguage.entries, AppLocale.current(context),
                     { stringResource(if (it == AppLanguage.ARABIC) R.string.language_arabic else R.string.language_english) },
+                    icon = Icons.Rounded.Translate,
                 ) { language ->
                     if (language != AppLocale.current(context)) {
                         AppLocale.set(context, language)
@@ -122,13 +131,14 @@ fun SettingsScreen(app: AppViewModel, open: (String) -> Unit) {
                         activity?.recreate()
                     }
                 }
-                Choice(stringResource(R.string.settings_theme), ThemeChoice.entries, settings.theme, { stringResource(it.label) }) { value ->
+                Choice(stringResource(R.string.settings_theme), ThemeChoice.entries, settings.theme, { stringResource(it.label) }, icon = Icons.Rounded.Palette) { value ->
                     app.updateSettings { it.copy(theme = value) }
                 }
                 Choice(
                     stringResource(R.string.settings_default_mode), CommitmentMode.entries, settings.defaultMode, { stringResource(it.label) },
+                    icon = Icons.Rounded.Shield,
                 ) { value -> app.updateSettings { it.copy(defaultMode = value) } }
-                SwitchRow(stringResource(R.string.settings_confirm), settings.confirmCompletion, stringResource(R.string.settings_confirm_body)) { on ->
+                SwitchRow(stringResource(R.string.settings_confirm), settings.confirmCompletion, stringResource(R.string.settings_confirm_body), icon = Icons.Rounded.TaskAlt) { on ->
                     app.updateSettings { it.copy(confirmCompletion = on) }
                 }
             }
@@ -136,10 +146,10 @@ fun SettingsScreen(app: AppViewModel, open: (String) -> Unit) {
         item { Section(stringResource(R.string.settings_notifications)) }
         item {
             Panel {
-                SwitchRow(stringResource(R.string.settings_sound), settings.soundOn, stringResource(R.string.settings_sound_body)) { on ->
+                SwitchRow(stringResource(R.string.settings_sound), settings.soundOn, stringResource(R.string.settings_sound_body), icon = Icons.AutoMirrored.Rounded.VolumeUp) { on ->
                     app.updateSettings { it.copy(soundOn = on) }
                 }
-                SwitchRow(stringResource(R.string.settings_vibration), settings.vibrationOn) { on ->
+                SwitchRow(stringResource(R.string.settings_vibration), settings.vibrationOn, icon = Icons.Rounded.Vibration) { on ->
                     app.updateSettings { it.copy(vibrationOn = on) }
                 }
                 ReminderChoice(stringResource(R.string.settings_upcoming), stringResource(R.string.settings_upcoming_body), settings.upcomingMinutes) { minutes ->
@@ -148,6 +158,7 @@ fun SettingsScreen(app: AppViewModel, open: (String) -> Unit) {
                 status?.notificationIssues.orEmpty().forEach { IssueLine(stringResource(it.label)) }
                 ListRow(
                     stringResource(R.string.settings_system_notifications), stringResource(R.string.settings_system_notifications_body),
+                    icon = Icons.Rounded.Notifications,
                     onClick = {
                         val channel = Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                             .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
@@ -156,7 +167,7 @@ fun SettingsScreen(app: AppViewModel, open: (String) -> Unit) {
                         context.openSettings(if (blocked) notificationSettings(context) else channel)
                     },
                 )
-                SwitchRow(stringResource(R.string.settings_review), settings.reviewReminder, stringResource(R.string.settings_review_body)) { on ->
+                SwitchRow(stringResource(R.string.settings_review), settings.reviewReminder, stringResource(R.string.settings_review_body), icon = Icons.Rounded.Nightlight) { on ->
                     app.updateSettings { it.copy(reviewReminder = on) }
                 }
                 if (settings.reviewReminder) {

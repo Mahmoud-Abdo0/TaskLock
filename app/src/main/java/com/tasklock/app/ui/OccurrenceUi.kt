@@ -47,6 +47,17 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tasklock.app.R
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.Surface
+import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import com.tasklock.app.data.TaskEngine
 import com.tasklock.app.data.TaskOccurrence
 import com.tasklock.app.domain.BreakPolicy
@@ -66,46 +77,73 @@ fun RunningTaskCard(item: TaskOccurrence, app: AppViewModel, confirmEnabled: Boo
     val context = LocalContext.current
     val target = if (item.state == OccurrenceState.POSTPONED) item.effectiveStart else item.effectiveEnd
     LaunchedEffect(now >= target) { if (now >= target) app.onTick() }
+    val overdue = item.state == OccurrenceState.OVERDUE
+    // Green while the task runs, amber once its planned time is over or it waits, as in the reference design.
+    val accent = when (item.state) {
+        OccurrenceState.ACTIVE, OccurrenceState.AWAITING_START -> MaterialTheme.colorScheme.primary
+        OccurrenceState.EXPIRED -> MaterialTheme.colorScheme.outline
+        else -> Accent.Amber
+    }
     Card(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = when (item.state) {
-                OccurrenceState.ACTIVE, OccurrenceState.AWAITING_START -> MaterialTheme.colorScheme.primaryContainer
-                OccurrenceState.EXPIRED -> MaterialTheme.colorScheme.surfaceContainerHigh
-                else -> MaterialTheme.colorScheme.secondaryContainer
-            },
-        ),
+        shape = CardShape,
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.6f)),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface),
     ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.fillMaxWidth()
+                .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.16f), cardColor())))
+                .padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StateChip(item.state)
-                Text(stringResource(item.mode.label), style = MaterialTheme.typography.labelLarge)
+                ModeTag(item.mode)
             }
-            Text(item.title, style = MaterialTheme.typography.headlineSmall)
+            Text(item.title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             when (item.state) {
                 OccurrenceState.OVERDUE -> {
-                    Text(stringResource(R.string.overtime, Formats.elapsed(now - target)), style = MaterialTheme.typography.headlineMedium)
-                    Text(scheduledRange(item), style = MaterialTheme.typography.bodyMedium)
-                    Text(stringResource(R.string.overdue_body), style = MaterialTheme.typography.bodyMedium)
+                    val spoken = stringResource(R.string.overtime, Formats.elapsed(now - target))
+                    Surface(
+                        Modifier.fillMaxWidth(), shape = CardShape, color = Accent.AmberDeep.copy(alpha = 0.7f),
+                        border = BorderStroke(1.dp, Accent.Amber.copy(alpha = 0.7f)),
+                    ) {
+                        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                Formats.elapsed(now - target), Modifier.semantics { contentDescription = spoken },
+                                style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold), color = Accent.Amber,
+                            )
+                            Text(scheduledRange(item), style = MaterialTheme.typography.bodyMedium, color = Accent.AmberText)
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.WarningAmber, null, tint = Accent.Amber, modifier = Modifier.size(20.dp))
+                        Text(stringResource(R.string.overdue_body), style = MaterialTheme.typography.bodyMedium, color = Accent.AmberText)
+                    }
                 }
                 OccurrenceState.EXPIRED -> {
                     Text(Formats.shortDate(context, item.epochDay) + " · " + scheduledRange(item), style = MaterialTheme.typography.bodyMedium)
-                    Text(stringResource(R.string.expired_body), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.expired_body), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 }
                 OccurrenceState.AWAITING_START -> {
-                    Text(stringResource(R.string.awaiting_body), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.awaiting_body), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                     Text(stringResource(R.string.awaiting_left, Formats.countdown(target - now), Formats.time(context, target)), style = MaterialTheme.typography.bodyMedium)
                 }
                 else -> {
-                    Text(Formats.countdown(target - now), style = MaterialTheme.typography.displaySmall)
+                    val active = item.state == OccurrenceState.ACTIVE
+                    val length = (item.effectiveEnd - item.effectiveStart).coerceAtLeast(1)
+                    val left = if (active) (target - now).toFloat() / length else 1f
+                    ProgressRing(left, 200.dp, 12.dp, color = accent, animate = false) {
+                        Text(Formats.countdown(target - now), style = MaterialTheme.typography.displaySmall)
+                    }
                     Text(
-                        stringResource(
-                            if (item.state == OccurrenceState.ACTIVE) R.string.time_left_until else R.string.resumes_at, Formats.time(context, target),
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
+                        stringResource(if (active) R.string.time_left_until else R.string.resumes_at, Formats.time(context, target)),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
+            if (!overdue) Text(pluralStringResource(R.plurals.points, item.points, item.points), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OccurrenceActions(item, app, confirmEnabled)
         }
     }
@@ -135,6 +173,7 @@ fun OccurrenceActions(item: TaskOccurrence, app: AppViewModel, confirmEnabled: B
                     onDone()
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                shape = PillShape,
             ) {
                 Icon(Icons.Rounded.PlayArrow, null)
                 Text(stringResource(R.string.action_start), Modifier.padding(start = 8.dp))
@@ -150,22 +189,24 @@ fun OccurrenceActions(item: TaskOccurrence, app: AppViewModel, confirmEnabled: B
                         onDone()
                     }
                 },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                shape = PillShape,
             ) {
                 Icon(Icons.Rounded.Check, null)
                 Text(stringResource(R.string.action_complete), Modifier.padding(start = 8.dp))
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
             if (item.state == OccurrenceState.ACTIVE && ModePolicy.canPostpone(item.mode)) {
-                OutlinedButton(onClick = { dialog = OpenDialog.POSTPONE }) { Text(stringResource(R.string.action_postpone)) }
+                OutlinedButton(onClick = { dialog = OpenDialog.POSTPONE }, shape = PillShape) { Text(stringResource(R.string.action_postpone)) }
             }
             if (ModePolicy.canSkip(item.mode, item.state)) {
-                OutlinedButton(onClick = { dialog = OpenDialog.SKIP }) { Text(stringResource(R.string.action_skip)) }
+                OutlinedButton(onClick = { dialog = OpenDialog.SKIP }, shape = PillShape) { Text(stringResource(R.string.action_skip)) }
             }
             if (running && ModePolicy.hasEmergency(item.mode)) {
                 Button(
                     onClick = { dialog = OpenDialog.EMERGENCY },
+                    shape = PillShape,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError,
                     ),
@@ -220,11 +261,15 @@ private fun BreakControls(item: TaskOccurrence, onStart: () -> Unit, onEnd: () -
     val state = remember(item, now) { item.breakState.settle(container.time.reading()) }
     val total = Formats.countdown(item.breakAllowance)
     if (state.isRunning) {
-        Text(stringResource(R.string.break_running, Formats.countdown(state.planned)), style = MaterialTheme.typography.titleMedium)
-        OutlinedButton(onClick = onEnd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.break_end)) }
+        Text(stringResource(R.string.break_running, Formats.countdown(state.planned)), style = MaterialTheme.typography.titleMedium, color = Accent.Amber)
+        OutlinedButton(onClick = onEnd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = PillShape) { Text(stringResource(R.string.break_end)) }
     } else {
         val usable = state.left >= BreakPolicy.MIN_SESSION_MS
-        OutlinedButton(onClick = onStart, enabled = usable, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        OutlinedButton(
+            onClick = onStart, enabled = usable, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = PillShape,
+            border = BorderStroke(1.dp, if (usable) Accent.Amber else MaterialTheme.colorScheme.outlineVariant),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = Accent.Amber),
+        ) {
             Icon(Icons.Rounded.FreeBreakfast, null)
             Text(stringResource(R.string.action_break), Modifier.padding(start = 8.dp))
         }

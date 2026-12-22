@@ -1,6 +1,16 @@
 package com.tasklock.app.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +42,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,7 +57,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -88,6 +100,7 @@ private val MaxContentWidth = 640.dp
 fun Page(
     title: String,
     onBack: (() -> Unit)? = null,
+    titleIcon: ImageVector? = null,
     actions: @Composable RowScope.() -> Unit = {},
     floating: @Composable () -> Unit = {},
     /** Drawn behind the list. It does not scroll. */
@@ -95,9 +108,18 @@ fun Page(
     content: LazyListScope.() -> Unit,
 ) {
     Scaffold(
+        containerColor = Color.Transparent,
+        // A transparent container has no matching text colour, so name it.
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
-            TopAppBar(
-                title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            CenterAlignedTopAppBar(
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (titleIcon != null) Icon(titleIcon, null, tint = MaterialTheme.colorScheme.primary)
+                        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge)
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
                 navigationIcon = {
                     if (onBack != null) {
                         IconButton(onClick = onBack) {
@@ -109,6 +131,7 @@ fun Page(
             )
         },
         floatingActionButton = floating,
+        floatingActionButtonPosition = FabPosition.Center,
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             backdrop()
@@ -126,22 +149,28 @@ fun Page(
 fun Section(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        modifier = modifier.padding(top = 12.dp).semantics { heading() },
+        modifier = modifier.padding(top = 12.dp, start = 4.dp).semantics { heading() },
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.onSurface,
     )
 }
 
 @Composable
-fun Panel(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+fun Panel(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    border: Color = MaterialTheme.colorScheme.outlineVariant,
+    container: Color = cardColor(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = CardDefaults.cardColors(containerColor = container)
     val body: @Composable ColumnScope.() -> Unit = {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }
     if (onClick == null) {
-        Card(modifier.fillMaxWidth(), colors = colors, content = body)
+        Card(modifier.fillMaxWidth(), shape = CardShape, colors = colors, border = cardBorder(border), content = body)
     } else {
-        Card(onClick, modifier.fillMaxWidth(), colors = colors, content = body)
+        Card(onClick, modifier.fillMaxWidth(), shape = CardShape, colors = colors, border = cardBorder(border), content = body)
     }
 }
 
@@ -170,9 +199,9 @@ fun EmptyState(icon: ImageVector, title: String, body: String, action: (@Composa
 @Composable
 fun StateChip(state: OccurrenceState) {
     val look = stateLook(state)
-    Surface(color = look.container, contentColor = look.content, shape = MaterialTheme.shapes.small) {
+    Surface(color = look.container, contentColor = look.content, shape = PillShape) {
         Row(
-            Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -193,8 +222,10 @@ fun timeRange(item: TaskOccurrence): String {
 @Composable
 fun OccurrenceRow(item: TaskOccurrence, showDate: Boolean = false, onClick: () -> Unit) {
     val context = LocalContext.current
-    Panel(onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    val accent = stateAccent(item.state)
+    Panel(onClick = onClick, border = accent.copy(alpha = 0.55f), container = accent.copy(alpha = 0.07f).compositeOver(cardColor())) {
+        Row(Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.fillMaxHeight().width(4.dp).clip(PillShape).background(accent))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (showDate) Body(Formats.shortDate(context, item.epochDay))
@@ -212,16 +243,47 @@ fun OccurrenceRow(item: TaskOccurrence, showDate: Boolean = false, onClick: () -
     }
 }
 
+/** The colour of a task's edge: green while it runs or is done, amber when late, red when lost. */
+@Composable
+fun stateAccent(state: OccurrenceState): Color {
+    val colors = MaterialTheme.colorScheme
+    return when (state) {
+        OccurrenceState.ACTIVE, OccurrenceState.AWAITING_START, OccurrenceState.COMPLETED -> colors.primary
+        OccurrenceState.OVERDUE, OccurrenceState.POSTPONED, OccurrenceState.EXPIRED -> Accent.Amber
+        OccurrenceState.MISSED, OccurrenceState.EMERGENCY_INTERRUPTED -> Accent.Danger
+        OccurrenceState.SKIPPED -> Color(0xFFB79BE0)
+        OccurrenceState.PENDING, OccurrenceState.TECHNICAL_FAILURE -> colors.outline
+    }
+}
+
 /** One choice out of a few, shown as chips. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun <T> Choice(title: String, options: List<T>, selected: T, text: @Composable (T) -> String, body: String? = null, onSelect: (T) -> Unit) {
-    Column(Modifier.selectableGroup()) {
-        Text(title, style = MaterialTheme.typography.bodyLarge)
-        if (body != null) Body(body)
+fun <T> Choice(
+    title: String,
+    options: List<T>,
+    selected: T,
+    text: @Composable (T) -> String,
+    body: String? = null,
+    icon: ImageVector? = null,
+    onSelect: (T) -> Unit,
+) {
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (icon != null) IconDisc(icon)
+            Column {
+                Text(title, style = MaterialTheme.typography.bodyLarge)
+                if (body != null) Body(body)
+            }
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { option ->
-                FilterChip(selected = option == selected, onClick = { onSelect(option) }, label = { Text(text(option)) })
+                FilterChip(
+                    selected = option == selected, onClick = { onSelect(option) }, label = { Text(text(option)) }, shape = PillShape,
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
+                )
             }
         }
     }
@@ -232,7 +294,7 @@ fun <T> Choice(title: String, options: List<T>, selected: T, text: @Composable (
 fun ReminderChoice(title: String, body: String, selected: Int, onSelect: (Int) -> Unit) = Choice(
     title, ReminderPolicy.CHOICES, selected,
     { if (it == 0) stringResource(R.string.reminder_off) else pluralStringResource(R.plurals.minutes, it, it) },
-    body, onSelect,
+    body, onSelect = onSelect,
 )
 
 /** A setting or link. Without [onClick] it is plain information. */
@@ -251,7 +313,7 @@ fun ListRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (icon != null) Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+        if (icon != null) IconDisc(icon)
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (body != null) Body(body)
@@ -266,7 +328,7 @@ fun ListRow(
 }
 
 @Composable
-fun SwitchRow(title: String, checked: Boolean, body: String? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+fun SwitchRow(title: String, checked: Boolean, body: String? = null, enabled: Boolean = true, icon: ImageVector? = null, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth()
             .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
@@ -274,11 +336,15 @@ fun SwitchRow(title: String, checked: Boolean, body: String? = null, enabled: Bo
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        if (icon != null) IconDisc(icon)
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (body != null) Body(body)
         }
-        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
+        Switch(
+            checked = checked, onCheckedChange = null, enabled = enabled,
+            colors = SwitchDefaults.colors(checkedTrackColor = MaterialTheme.colorScheme.primary, checkedThumbColor = Color.White),
+        )
     }
 }
 

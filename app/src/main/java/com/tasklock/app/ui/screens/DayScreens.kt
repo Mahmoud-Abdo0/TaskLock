@@ -55,6 +55,28 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasklock.app.R
+import com.tasklock.app.ui.firstDayOfWeek
+import com.tasklock.app.ui.CardShape
+import com.tasklock.app.ui.Accent
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.rounded.Coffee
+import com.tasklock.app.ui.StateChip
+import com.tasklock.app.ui.SlimBar
+import com.tasklock.app.ui.ProgressRing
+import com.tasklock.app.ui.PillButton
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.material.icons.rounded.Lock
 import com.tasklock.app.data.DeviceState
 import com.tasklock.app.data.TaskOccurrence
 import com.tasklock.app.domain.DisciplineLevel
@@ -93,6 +115,7 @@ fun HomeScreen(app: AppViewModel, open: (String) -> Unit) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     Page(
         title = stringResource(R.string.app_name),
+        titleIcon = Icons.Rounded.Lock,
         floating = { AddTaskButton(open) },
         backdrop = {
             if (state != null) {
@@ -115,31 +138,44 @@ fun HomeScreen(app: AppViewModel, open: (String) -> Unit) {
         items(state.expired, key = { "expired-${it.id}" }) {
             RunningTaskCard(it, app, settings?.confirmCompletion != false)
         }
-        item { TodaySummary(state, open) }
+        item { TodaySummary(state) }
+        item { PointsPanel(state, open) }
         if (!state.hasTasks) {
             item {
                 EmptyState(Icons.Rounded.EventAvailable, stringResource(R.string.empty_tasks_title), stringResource(R.string.empty_tasks_body)) {
                     Button(onClick = { open("${Routes.EDITOR}/0") }) { Text(stringResource(R.string.task_new)) }
                 }
             }
-        } else {
-            item { Section(stringResource(R.string.home_next)) }
-            val next = state.next
-            if (next != null) {
-                item { OccurrenceRow(next, showDate = next.epochDay != state.today) { selected = next.id } }
-            } else {
-                item { Body(stringResource(R.string.home_no_next)) }
-            }
         }
-        item { Section(stringResource(R.string.home_streaks)) }
         item {
-            Panel {
-                CountLine(stringResource(R.string.day_streak_current), state.dayStreak.current)
-                CountLine(stringResource(R.string.day_streak_longest), state.dayStreak.longest)
+            // Side by side as in the reference design. Equal heights keep the pair tidy.
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Panel(Modifier.weight(1f).fillMaxHeight()) {
+                    Text(stringResource(R.string.home_streaks), style = MaterialTheme.typography.titleMedium)
+                    CountLine(stringResource(R.string.day_streak_current), state.dayStreak.current)
+                    CountLine(stringResource(R.string.day_streak_longest), state.dayStreak.longest)
+                }
+                if (state.hasTasks) {
+                    val next = state.next
+                    Panel(Modifier.weight(1f).fillMaxHeight(), onClick = next?.let { { selected = it.id } }) {
+                        Text(stringResource(R.string.home_next), style = MaterialTheme.typography.titleMedium)
+                        if (next != null) {
+                            Text(next.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            if (next.epochDay != state.today) Body(Formats.shortDate(LocalContext.current, next.epochDay))
+                            Body(timeRange(next))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                StateChip(next.state)
+                                Body(pluralStringResource(R.plurals.points, next.points, next.points))
+                            }
+                        } else {
+                            Body(stringResource(R.string.home_no_next))
+                        }
+                    }
+                }
             }
         }
         if (state.streaks.isEmpty()) {
-            item { Body(stringResource(R.string.home_no_streaks)) }
+            item { Body(stringResource(R.string.home_no_streaks), Modifier.padding(horizontal = 4.dp)) }
         } else {
             item {
                 Panel {
@@ -156,7 +192,7 @@ fun HomeScreen(app: AppViewModel, open: (String) -> Unit) {
             }
         }
         item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
                 AssistChip({ open(Routes.SCHEDULE) }, { Text(stringResource(R.string.home_open_schedule)) }, leadingIcon = { Icon(Icons.Rounded.EventAvailable, null) })
                 AssistChip({ open(Routes.FOCUS) }, { Text(stringResource(R.string.focus_title)) }, leadingIcon = { Icon(Icons.Rounded.Timer, null) })
                 AssistChip({ open(Routes.CALENDAR) }, { Text(stringResource(R.string.calendar_title)) }, leadingIcon = { Icon(Icons.Rounded.CalendarMonth, null) })
@@ -174,13 +210,7 @@ fun HomeScreen(app: AppViewModel, open: (String) -> Unit) {
 @Composable
 private fun AddTaskButton(open: (String) -> Unit) {
     // Set explicitly: Android reported this button without a label on a real device.
-    val newTaskLabel = stringResource(R.string.task_new)
-    androidx.compose.material3.ExtendedFloatingActionButton(
-        onClick = { open("${Routes.EDITOR}/0") },
-        icon = { Icon(Icons.Rounded.Add, null) },
-        text = { Text(stringResource(R.string.task_new), Modifier.clearAndSetSemantics {}) },
-                modifier = Modifier.semantics { contentDescription = newTaskLabel },
-    )
+    PillButton(stringResource(R.string.task_new), Icons.Rounded.Add, { open("${Routes.EDITOR}/0") })
 }
 
 @Composable
@@ -194,10 +224,10 @@ private fun Greeting(state: HomeState) {
             else -> R.string.greeting_evening
         },
     )
-    Column {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             state.profile.username?.let { stringResource(R.string.greeting_named, greeting, it) } ?: greeting,
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center,
         )
         Body(Formats.fullDate(LocalContext.current, state.today))
     }
@@ -237,23 +267,25 @@ private fun PermissionBanner(onOpen: () -> Unit) {
 }
 
 @Composable
-private fun TodaySummary(state: HomeState, open: (String) -> Unit) {
-    val level = DisciplineLevel.of(state.profile.lifetimeEarned)
+private fun TodaySummary(state: HomeState) {
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             val label = stringResource(R.string.completion_percent, state.percent)
-            Box(Modifier.semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(
-                    progress = { state.percent / 100f }, modifier = Modifier.size(84.dp), strokeWidth = 8.dp,
-                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                )
+            ProgressRing(state.percent / 100f, 84.dp, 8.dp, Modifier.semantics { contentDescription = label }) {
                 Text(stringResource(R.string.percent, state.percent), style = MaterialTheme.typography.titleMedium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.home_completed, state.completed), style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(R.string.home_remaining, state.remaining), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.home_completed, state.completed), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.home_remaining, state.remaining), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+}
+
+@Composable
+private fun PointsPanel(state: HomeState, open: (String) -> Unit) {
+    val level = DisciplineLevel.of(state.profile.lifetimeEarned)
+    Panel {
         Row(
             Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -271,7 +303,7 @@ private fun TodaySummary(state: HomeState, open: (String) -> Unit) {
 fun LevelProgress(lifetime: Long, level: DisciplineLevel) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.level_line, stringResource(level.label)), style = MaterialTheme.typography.labelLarge)
-        LinearProgressIndicator(progress = { DisciplineLevel.progress(lifetime) }, modifier = Modifier.fillMaxWidth())
+        SlimBar(DisciplineLevel.progress(lifetime))
         val next = level.next
         Body(
             if (next == null) stringResource(R.string.level_max)
@@ -290,18 +322,23 @@ fun ScheduleScreen(app: AppViewModel, open: (String) -> Unit) {
     Page(stringResource(R.string.tab_schedule), floating = { AddTaskButton(open) }) {
         if (state == null) return@Page
         item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { model.move(-1) }) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.day_previous))
-                }
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(Formats.fullDate(context, state.day), style = MaterialTheme.typography.titleMedium)
-                    if (state.day != state.today) {
-                        TextButton(onClick = model::goToToday) { Text(stringResource(R.string.day_today)) }
+            Panel {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { model.move(-1) }) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.day_previous))
+                    }
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(Formats.fullDate(context, state.day), style = MaterialTheme.typography.titleMedium)
+                    }
+                    IconButton(onClick = { model.move(1) }) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.day_next))
                     }
                 }
-                IconButton(onClick = { model.move(1) }) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.day_next))
+                WeekStrip(state.day, state.today) { model.move(it - state.day) }
+                if (state.day != state.today) {
+                    TextButton(onClick = model::goToToday, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                        Text(stringResource(R.string.day_today))
+                    }
                 }
             }
         }
@@ -311,7 +348,16 @@ fun ScheduleScreen(app: AppViewModel, open: (String) -> Unit) {
         state.items.forEachIndexed { index, item ->
             val gap = if (index == 0) 0 else (item.effectiveStart - state.items[index - 1].effectiveEnd) / 60_000
             if (gap > 0) item(key = "gap-${item.id}") { FreeTime(gap.toInt()) }
-            item(key = item.id) { OccurrenceRow(item) { selected = item.id } }
+            item(key = item.id) {
+                // The time column on the start side turns the list into a timeline.
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+                    Text(
+                        Formats.time(context, item.effectiveStart), Modifier.width(64.dp).padding(top = 18.dp),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Box(Modifier.weight(1f)) { OccurrenceRow(item) { selected = item.id } }
+                }
+            }
         }
     }
     state?.items?.firstOrNull { it.id == selected }?.let {
@@ -326,7 +372,48 @@ private fun FreeTime(minutes: Int) {
     } else {
         stringResource(R.string.hours_minutes, minutes / 60, minutes % 60)
     }
-    Body(stringResource(R.string.free_time, text), Modifier.padding(horizontal = 16.dp))
+    Row(Modifier.fillMaxWidth().padding(start = 74.dp)) {
+        Panel(border = Accent.Amber.copy(alpha = 0.6f), container = Accent.AmberDeep.copy(alpha = 0.55f)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Coffee, null, tint = Accent.Amber, modifier = Modifier.size(18.dp))
+                Text(stringResource(R.string.free_time, text), style = MaterialTheme.typography.bodyMedium, color = Accent.AmberText)
+            }
+        }
+    }
+}
+
+/** The seven days of the selected week. The selected day is a filled circle, today a ring. */
+@Composable
+private fun WeekStrip(day: Long, today: Long, onSelect: (Long) -> Unit) {
+    val context = LocalContext.current
+    val date = java.time.LocalDate.ofEpochDay(day)
+    val first = date.with(java.time.temporal.TemporalAdjusters.previousOrSame(firstDayOfWeek())).toEpochDay()
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        (first until first + 7).forEach { each ->
+            val picked = each == day
+            val weekday = java.time.LocalDate.ofEpochDay(each).dayOfWeek
+            val label = Formats.fullDate(context, each)
+            Column(
+                Modifier.weight(1f).clip(CardShape).clickable(role = Role.Button) { onSelect(each) }
+                    .semantics { contentDescription = label; selected = picked }.padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(Formats.dayName(context, weekday), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                Box(
+                    Modifier.size(36.dp).clip(CircleShape)
+                        .background(if (picked) MaterialTheme.colorScheme.primary else Color.Transparent)
+                        .then(if (each == today && !picked) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        java.time.LocalDate.ofEpochDay(each).dayOfMonth.toString(),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = if (picked) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable

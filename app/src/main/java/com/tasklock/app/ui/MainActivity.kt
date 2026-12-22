@@ -22,6 +22,10 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
@@ -114,9 +118,11 @@ class MainActivity : ComponentActivity() {
             val settings = app.settings.collectAsStateWithLifecycle().value ?: return@setContent
             TaskLockTheme(settings.theme) {
                 CompositionLocalProvider(LocalContainer provides container) {
-                    Surface(Modifier.fillMaxSize()) {
-                        val route by requestedRoute.collectAsStateWithLifecycle()
-                        AppRoot(app, route) { requestedRoute.value = null }
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        AppBackground {
+                            val route by requestedRoute.collectAsStateWithLifecycle()
+                            AppRoot(app, route) { requestedRoute.value = null }
+                        }
                     }
                 }
             }
@@ -200,25 +206,37 @@ private fun AppRoot(app: AppViewModel, requestedRoute: String?, onRouteOpened: (
 
     Row(Modifier.fillMaxSize()) {
         if (wide && showTabs) {
-            NavigationRail {
+            NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.6f)) {
                 tabs.forEach { tab ->
                     NavigationRailItem(
                         selected = route == tab.route, onClick = { nav.openTab(tab.route) },
                         icon = { Icon(tab.icon, null) }, label = { Text(stringResource(tab.label)) },
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = MaterialTheme.colorScheme.primary,
+                        ),
                     )
                 }
             }
         }
         Scaffold(
             modifier = Modifier.weight(1f),
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 if (!wide && showTabs) {
-                    NavigationBar {
+                    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.92f)) {
                         tabs.forEach { tab ->
                             NavigationBarItem(
                                 selected = route == tab.route, onClick = { nav.openTab(tab.route) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                                ),
                                 icon = { Icon(tab.icon, null) },
                                 label = { Text(stringResource(tab.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             )

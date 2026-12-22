@@ -45,6 +45,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasklock.app.R
+import com.tasklock.app.ui.appBackground
+import com.tasklock.app.ui.PillShape
+import com.tasklock.app.ui.Accent
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import com.tasklock.app.TaskLockApp
 import com.tasklock.app.domain.ModePolicy
 import com.tasklock.app.system.AppLocale
@@ -187,26 +196,44 @@ fun BlockContent(
 ) {
     val overdue = now >= session.endsAt
     var asking by remember { mutableStateOf(false) }
-    Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(appBackground()).safeDrawingPadding(), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = 480.dp).verticalScroll(rememberScrollState()).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Icon(Icons.Rounded.Lock, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
-            Text(stringResource(R.string.block_title, appName), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            Text(stringResource(R.string.block_task, session.title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            // The lock is the one large element: a disc with a soft glow behind it.
+            Box(
+                Modifier.size(132.dp).background(
+                    Brush.radialGradient(listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.28f), Color.Transparent)), CircleShape,
+                ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier.size(88.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f), CircleShape)
+                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Rounded.Lock, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary) }
+            }
+            Text(stringResource(R.string.block_title, appName), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+            Text(
+                stringResource(R.string.block_task, session.title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             if (session.awaitingStart) {
                 Text(stringResource(R.string.awaiting_body), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                Button(onStart, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.action_start)) }
+                Button(onStart, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = PillShape) { Text(stringResource(R.string.action_start)) }
             } else if (overdue) {
-                Text(stringResource(R.string.overtime, Formats.elapsed(now - session.endsAt)), style = MaterialTheme.typography.headlineMedium)
+                Text(
+                    stringResource(R.string.overtime, Formats.elapsed(now - session.endsAt)), style = MaterialTheme.typography.headlineMedium,
+                    color = Accent.Amber,
+                )
                 Text(stringResource(R.string.block_overdue), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             } else {
-                Text(Formats.countdown(session.endsAt - now), style = MaterialTheme.typography.displayMedium)
+                Text(Formats.countdown(session.endsAt - now), style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold))
             }
-            Button(onOpenTask, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.block_open_task)) }
-            OutlinedButton(onHome, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.block_home)) }
+            Button(onOpenTask, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = PillShape) { Text(stringResource(R.string.block_open_task)) }
+            OutlinedButton(onHome, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = PillShape) { Text(stringResource(R.string.block_home)) }
             if (ModePolicy.hasEmergency(session.mode)) {
                 // Confirmed in place: a dialog cannot open on top of the overlay.
                 if (asking) {
@@ -215,6 +242,7 @@ fun BlockContent(
                 Button(
                     onClick = { if (asking) onEmergency() else asking = true },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    shape = PillShape,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError,
                     ),
