@@ -9,6 +9,7 @@ import android.view.accessibility.AccessibilityManager
 import androidx.core.app.NotificationManagerCompat
 import com.tasklock.app.data.AppSettings
 import com.tasklock.app.data.DeviceState
+import com.tasklock.app.restriction.NotificationPolicy
 import com.tasklock.app.restriction.RestrictionController
 
 /** Reasons a task notification may not be seen, heard or felt. */
@@ -22,6 +23,8 @@ data class DeviceStatus(
     val accessibilityConsent: Boolean = false,
     val windowConsent: Boolean = false,
     val batteryUnrestricted: Boolean = false,
+    /** Optional: lets TaskLock hide notifications of restricted apps during a task. */
+    val notificationAccess: Boolean = false,
     val notificationIssues: List<NotificationIssue> = emptyList(),
 ) {
     /** True only when blocking really works right now, not merely when it was requested. */
@@ -78,6 +81,7 @@ class DeviceStatusReader(private val context: Context, private val scheduler: Al
         windowConsent = device.windowConsent,
         batteryUnrestricted = context.getSystemService(PowerManager::class.java)
             .isIgnoringBatteryOptimizations(context.packageName),
+        notificationAccess = NotificationPolicy.hasAccess(context),
         notificationIssues = NotificationHealth.issues(notificationFacts(settings), settings.soundOn),
     )
 

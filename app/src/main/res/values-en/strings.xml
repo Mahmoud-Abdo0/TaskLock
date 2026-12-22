@@ -469,4 +469,14 @@
     <string name="garden_garden">Your garden: a large tree with birds, grass and flowers around it</string>
     <string name="perm_windows">Pop-up view and split screen</string>
     <string name="perm_windows_body">Also covers a restricted app that stays visible in a pop-up or in half of the screen. This needs the list of visible windows.</string>
+    <string name="field_apps_default">Apps from settings</string>
+    <string name="field_apps_default_body">The apps chosen in settings are restricted.</string>
+    <string name="field_apps_custom">Apps for this task</string>
+    <string name="field_apps_custom_body">Only these apps are restricted during the task, instead of the list in settings. That list does not change.</string>
+    <string name="field_apps_choose">Choose apps (%1$d)</string>
+    <string name="apps_pick_title">Apps for this task</string>
+    <string name="error_no_apps">Choose at least one app, or use the apps from settings.</string>
+    <string name="notification_access_label">TaskLock: hide notifications of restricted apps</string>
+    <string name="perm_notification_access">Notification access</string>
+    <string name="perm_notification_access_body">Optional. While a task restricts apps, notifications from restricted apps are hidden so nobody can reply from them, and they come back at the task\'s end time. TaskLock does not read or keep their content, and never touches calls, alarms or protected apps.</string>
 </resources>

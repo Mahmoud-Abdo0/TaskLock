@@ -56,6 +56,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasklock.app.R
+import com.tasklock.app.ui.LocalContainer
+import com.tasklock.app.restriction.InstalledApp
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.lazy.LazyColumn
 import com.tasklock.app.data.DraftError
 import com.tasklock.app.data.Task
 import com.tasklock.app.data.TaskEngine
@@ -208,6 +216,7 @@ fun EditorScreen(taskId: Long, app: AppViewModel, back: () -> Unit) {
     val model = containerViewModel("editor-$taskId") { EditorViewModel(it, taskId) }
     val state by model.state.collectAsStateWithLifecycle()
     var picker by rememberSaveable { mutableStateOf(Picker.NONE) }
+    var choosingApps by rememberSaveable { mutableStateOf(false) }
     var leaving by rememberSaveable { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     // Clearing focus first keeps the keyboard from coming back when the picker closes.
@@ -331,6 +340,26 @@ fun EditorScreen(taskId: Long, app: AppViewModel, back: () -> Unit) {
                 model.edit { it.copy(restrictApps = on) }
             }
         }
+        if (draft.restrictApps) {
+            item {
+                Panel {
+                    AppRuleRow(stringResource(R.string.field_apps_default), stringResource(R.string.field_apps_default_body), draft.customApps == null) {
+                        model.edit { it.copy(customApps = null) }
+                    }
+                    AppRuleRow(stringResource(R.string.field_apps_custom), stringResource(R.string.field_apps_custom_body), draft.customApps != null) {
+                        if (draft.customApps == null) {
+                            model.edit { it.copy(customApps = emptySet()) }
+                            choosingApps = true
+                        }
+                    }
+                    draft.customApps?.let { chosen ->
+                        OutlinedButton({ choosingApps = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                            Text(stringResource(R.string.field_apps_choose, chosen.size))
+                        }
+                    }
+                }
+            }
+        }
         item {
             SwitchRow(stringResource(R.string.field_confirm), draft.confirmCompletion, stringResource(R.string.field_confirm_body)) { on ->
                 model.edit { it.copy(confirmCompletion = on) }
@@ -350,6 +379,13 @@ fun EditorScreen(taskId: Long, app: AppViewModel, back: () -> Unit) {
             Button(onClick = model::save, enabled = !state.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text(stringResource(R.string.task_save))
             }
+        }
+    }
+
+    if (choosingApps) {
+        AppPickerDialog(draft.customApps.orEmpty(), { choosingApps = false }) { chosen ->
+            choosingApps = false
+            model.edit { it.copy(customApps = chosen) }
         }
     }
 
@@ -381,6 +417,63 @@ fun EditorScreen(taskId: Long, app: AppViewModel, back: () -> Unit) {
             ) { DatePicker(date) }
         }
     }
+}
+
+@Composable
+private fun AppRuleRow(title: String, body: String, selected: Boolean, onSelect: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().selectable(selected = selected, role = Role.RadioButton, onClick = onSelect).padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Column {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Body(body)
+        }
+    }
+}
+
+/** Installed apps that may be restricted, with their icons. Phone, settings and the like are never listed. */
+@Composable
+private fun AppPickerDialog(initial: Set<String>, dismiss: () -> Unit, confirm: (Set<String>) -> Unit) {
+    val container = LocalContainer.current
+    val apps by produceState<List<InstalledApp>?>(null) { value = container.apps.eligibleApps() }
+    var chosen by remember { mutableStateOf(initial) }
+    var query by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(stringResource(R.string.apps_pick_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = query, onValueChange = { query = it }, label = { Text(stringResource(R.string.apps_search)) },
+                    modifier = Modifier.fillMaxWidth(), singleLine = true,
+                )
+                val list = apps
+                if (list == null) {
+                    Body(stringResource(R.string.loading))
+                } else {
+                    LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                        items(list.filter { it.label.contains(query.trim(), ignoreCase = true) }, key = { it.packageName }) { item ->
+                            val on = item.packageName in chosen
+                            Row(
+                                Modifier.fillMaxWidth()
+                                    .toggleable(on, role = Role.Checkbox) { chosen = if (it) chosen + item.packageName else chosen - item.packageName }
+                                    .padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Checkbox(on, null)
+                                AppIcon(item.packageName)
+                                Text(item.label, style = MaterialTheme.typography.bodyLarge)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton({ confirm(chosen) }) { Text(stringResource(R.string.action_ok)) } },
+        dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
 }
 
 @Composable

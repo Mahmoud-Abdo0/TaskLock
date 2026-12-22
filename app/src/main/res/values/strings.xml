@@ -493,4 +493,14 @@
     <string name="garden_garden">حديقتك: شجرة كبيرة حولها طيور وعشب وزهور</string>
     <string name="perm_windows">النوافذ المنبثقة والشاشة المقسومة</string>
     <string name="perm_windows_body">يغطي أيضًا التطبيق المقيّد الذي يبقى ظاهرًا في نافذة منبثقة أو نصف الشاشة. يحتاج ذلك إلى قائمة النوافذ الظاهرة.</string>
+    <string name="field_apps_default">تطبيقات الإعدادات</string>
+    <string name="field_apps_default_body">تُقيَّد التطبيقات المختارة في الإعدادات.</string>
+    <string name="field_apps_custom">تطبيقات خاصة بهذه المهمة</string>
+    <string name="field_apps_custom_body">تُقيَّد هذه التطبيقات فقط أثناء المهمة بدل قائمة الإعدادات. القائمة العامة لا تتغير.</string>
+    <string name="field_apps_choose">اختيار التطبيقات (%1$d)</string>
+    <string name="apps_pick_title">تطبيقات هذه المهمة</string>
+    <string name="error_no_apps">اختر تطبيقًا واحدًا على الأقل، أو استخدم تطبيقات الإعدادات.</string>
+    <string name="notification_access_label">TaskLock: إخفاء إشعارات التطبيقات المقيدة</string>
+    <string name="perm_notification_access">الوصول إلى الإشعارات</string>
+    <string name="perm_notification_access_body">اختياري. أثناء مهمة تقيّد التطبيقات تختفي إشعارات التطبيقات المقيدة، فلا يمكن الرد منها، وتعود في موعد نهاية المهمة. لا يقرأ TaskLock محتوى الإشعارات ولا يحفظه، ولا يلمس المكالمات والمنبهات والتطبيقات المحمية.</string>
 </resources>

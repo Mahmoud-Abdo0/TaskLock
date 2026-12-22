@@ -39,8 +39,17 @@ data class Task(
     val deletedAt: Long? = null,
     /** Minutes before the deadline for one reminder, or 0. Only for tasks longer than an hour. */
     val reminderMinutes: Int = 0,
+    /** Apps chosen for this task, one package per line. Null means the list in the settings. */
+    val customApps: String? = null,
 ) {
     val schedule: ScheduleSpec get() = ScheduleSpec(startMinute, endMinute, repeatDays, onceDay)
+}
+
+/** Stored as one package per line, because package names never contain a line break. */
+object AppList {
+    fun encode(apps: Set<String>?): String? = apps?.sorted()?.joinToString("\n")
+
+    fun decode(text: String?): Set<String>? = text?.split('\n')?.filter { it.isNotBlank() }?.toSet()
 }
 
 /** One task on one day. The id and the unique index both make a second record impossible. */
@@ -94,6 +103,8 @@ data class TaskOccurrence(
     val upcomingFor: Long? = null,
     /** Time between the deadline and the moment the user resolved the task. Never affects the reward. */
     val overtime: Long = 0,
+    /** Copied from the task when the record is made, like [restrictApps]. Null means the settings. */
+    val customApps: String? = null,
 ) {
     val window: TimeWindow get() = TimeWindow(effectiveStart, effectiveEnd)
 
@@ -137,6 +148,7 @@ data class TaskOccurrence(
             originalDuration = task.schedule.durationMillis,
             breakAllowance = BreakPolicy.allowance(task.mode, task.schedule.durationMillis),
             reminderMinutes = task.reminderMinutes,
+            customApps = task.customApps,
         )
     }
 }

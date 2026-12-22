@@ -58,6 +58,7 @@ import com.tasklock.app.R
 import com.tasklock.app.data.ThemeChoice
 import com.tasklock.app.domain.CommitmentMode
 import com.tasklock.app.restriction.InstalledApp
+import com.tasklock.app.restriction.NotificationPolicy
 import com.tasklock.app.system.AppLanguage
 import com.tasklock.app.system.AppLocale
 import com.tasklock.app.system.Formats
@@ -283,6 +284,28 @@ fun PermissionsScreen(app: AppViewModel, back: () -> Unit) {
             }
         }
         item {
+            PermissionCard(stringResource(R.string.perm_notification_access), stringResource(R.string.perm_notification_access_body), status.notificationAccess, optional = true) {
+                if (!status.notificationAccess) {
+                    Button(onClick = {
+                        val component = NotificationPolicy.component(context).flattenToString()
+                        val exact = if (Build.VERSION.SDK_INT >= 30) {
+                            Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                                .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, component)
+                        } else {
+                            null
+                        }
+                        // Some phones lack the page for one app. The list of all apps is always there.
+                        val list = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+                        context.openSettings(exact?.takeIf { it.resolveActivity(context.packageManager) != null } ?: list)
+                    }) { Text(stringResource(R.string.perm_allow)) }
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        Body(stringResource(R.string.perm_restricted_settings))
+                        TextButton(onClick = { context.openSettings(appDetails(context)) }) { Text(stringResource(R.string.perm_app_info)) }
+                    }
+                }
+            }
+        }
+        item {
             PermissionCard(stringResource(R.string.perm_battery), stringResource(R.string.perm_battery_body), status.batteryUnrestricted, optional = true) {
                 if (!status.batteryUnrestricted) {
                     OutlinedButton(onClick = { context.openSettings(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }) {
@@ -398,7 +421,7 @@ fun AppsScreen(app: AppViewModel, open: (String) -> Unit, back: () -> Unit) {
 }
 
 @Composable
-private fun AppIcon(packageName: String) {
+internal fun AppIcon(packageName: String) {
     val packages = LocalContext.current.packageManager
     val icon by produceState<ImageBitmap?>(null, packageName) {
         value = withContext(Dispatchers.IO) {

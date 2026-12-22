@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tasklock.app.AppContainer
 import com.tasklock.app.R
 import com.tasklock.app.data.ActionResult
+import com.tasklock.app.data.AppList
 import com.tasklock.app.data.AppSettings
 import com.tasklock.app.data.DailyResult
 import com.tasklock.app.data.DraftError
@@ -331,7 +332,7 @@ class EditorViewModel(private val container: AppContainer, taskId: Long) : ViewM
                 TaskDraft(
                     task.id, task.title, task.description, task.startMinute, task.endMinute, task.repeatDays,
                     task.onceDay ?: container.time.today(), task.mode, task.confirmCompletion, task.restrictApps,
-                    task.reminderMinutes,
+                    task.reminderMinutes, AppList.decode(task.customApps),
                 )
             }
             mutable.value = EditorState(draft = draft, loading = false, original = draft)

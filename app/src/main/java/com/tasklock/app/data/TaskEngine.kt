@@ -35,6 +35,8 @@ data class TaskDraft(
     val confirmCompletion: Boolean = true,
     val restrictApps: Boolean = true,
     val reminderMinutes: Int = 0,
+    /** Null: the apps in the settings. Otherwise only these apps, instead of that list. */
+    val customApps: Set<String>? = null,
 ) {
     val schedule: ScheduleSpec get() = ScheduleSpec(startMinute, endMinute, repeatDays, if (repeatDays == 0) onceDay else null)
 
@@ -42,7 +44,7 @@ data class TaskDraft(
     val reward: Int get() = RewardPolicy.reward(mode, schedule.durationMillis)
 }
 
-enum class DraftError { TITLE_EMPTY, TITLE_TOO_LONG, SAME_TIMES, NO_DAY, IN_THE_PAST }
+enum class DraftError { TITLE_EMPTY, TITLE_TOO_LONG, SAME_TIMES, NO_DAY, IN_THE_PAST, NO_APPS }
 
 sealed interface SaveResult {
     data class Saved(val taskId: Long) : SaveResult
@@ -337,6 +339,7 @@ class TaskEngine(
         if (draft.title.isBlank()) add(DraftError.TITLE_EMPTY)
         if (draft.title.trim().length > MAX_TITLE) add(DraftError.TITLE_TOO_LONG)
         if (draft.startMinute == draft.endMinute) add(DraftError.SAME_TIMES)
+        if (draft.restrictApps && draft.customApps?.isEmpty() == true) add(DraftError.NO_APPS)
         if (draft.repeatDays == 0) {
             val day = draft.onceDay
             if (day == null) {
@@ -378,6 +381,7 @@ class TaskEngine(
             createdAt = old?.createdAt ?: now,
             effectiveFrom = now,
             reminderMinutes = ReminderPolicy.deadlineReminder(draft.reminderMinutes, draft.schedule.durationMillis),
+            customApps = AppList.encode(draft.customApps),
         )
         val id = if (old == null) {
             tasks.insert(task)

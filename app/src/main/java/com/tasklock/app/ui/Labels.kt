@@ -141,6 +141,7 @@ val DraftError.label: Int
         DraftError.SAME_TIMES -> R.string.error_same_times
         DraftError.NO_DAY -> R.string.error_no_day
         DraftError.IN_THE_PAST -> R.string.error_past
+        DraftError.NO_APPS -> R.string.error_no_apps
     }
 
 @get:StringRes

@@ -187,7 +187,7 @@ class BackupRepository(
         copy(username = null, passwordHash = null, passwordSalt = null, passwordIterations = 0)
 
     companion object {
-        const val FORMAT = 3
+        const val FORMAT = 4
 
         /** Their time is over but the user has not decided yet. They come back as expired, never as running. */
         private val UNRESOLVED = setOf(OccurrenceState.OVERDUE, OccurrenceState.EXPIRED)

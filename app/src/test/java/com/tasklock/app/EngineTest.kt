@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteConstraintException
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.tasklock.app.data.AppList
 import com.tasklock.app.data.ActionResult
 import com.tasklock.app.data.AppDatabase
 import com.tasklock.app.data.DraftError
@@ -825,6 +826,49 @@ class EngineTest {
             fill(raw)
             raw.version = version
         }
+    }
+
+    /** The update users of 1.1.3 get. Every task keeps using the apps in the settings. */
+    @Test
+    fun updateFromVersionThreeKeepsTasksOnTheSettingsApps() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val path = context.getDatabasePath("v3.db").apply { parentFile!!.mkdirs() }.path
+        val day = time.today()
+        val start = time.at("2026-12-14T16:00")
+        createOld(path, 3) { raw ->
+            raw.execSQL(
+                "INSERT INTO tasks (id,title,description,startMinute,endMinute,repeatDays,onceDay,points,mode,confirmCompletion,restrictApps," +
+                    "createdAt,effectiveFrom,deletedAt,reminderMinutes) VALUES (1,'Old','',960,1020,127,NULL,10,'STRICT',1,1,1,1,NULL,0)",
+            )
+            raw.execSQL(
+                "INSERT INTO occurrences (id,taskId,epochDay,title,points,mode,confirmCompletion,restrictApps,scheduledStart,scheduledEnd," +
+                    "effectiveStart,effectiveEnd,state,postponeCount,note,archived,originalDuration,breakAllowance,breakUsed,breakPlanned," +
+                    "reminderMinutes,overtime) VALUES ('1:$day',1,$day,'Old',10,'STRICT',1,1,$start,${start + 3_600_000},$start," +
+                    "${start + 3_600_000},'PENDING',0,'',0,3600000,300000,0,0,0,0)",
+            )
+            raw.execSQL("INSERT INTO user_profile (id,username,balance,lifetimeEarned,totalDeducted,passwordIterations) VALUES (1,NULL,45,45,0,0)")
+        }
+        val updated = AppDatabase.open(context, "v3.db")
+        try {
+            assertNull(updated.tasks().byId(1)!!.customApps)
+            assertNull(updated.occurrences().byId("1:$day")!!.customApps)
+            assertEquals(45L, updated.scores().profile()!!.balance)
+            assertEquals("Old", updated.occurrences().byId("1:$day")!!.title)
+        } finally {
+            updated.close()
+        }
+    }
+
+    @Test
+    fun taskAppsAreSavedCopiedAndChecked() = runBlocking {
+        assertEquals(setOf(DraftError.NO_APPS), engine.validate(draft().copy(customApps = emptySet())))
+        assertTrue("No list is needed when the task restricts nothing", engine.validate(draft().copy(restrictApps = false, customApps = emptySet())).isEmpty())
+        val id = (engine.save(draft().copy(customApps = setOf("video", "chat"))) as SaveResult.Saved).taskId
+        assertEquals(setOf("chat", "video"), AppList.decode(db.tasks().byId(id)!!.customApps))
+        engine.reconcile()
+        assertEquals("chat\nvideo", db.occurrences().byId(TaskOccurrence.idFor(id, time.today()))!!.customApps)
+        engine.save(draft().copy(id = id, customApps = null))
+        assertNull(db.occurrences().byId(TaskOccurrence.idFor(id, time.today()))!!.customApps)
     }
 
     /** The update users of 1.1.0 and 1.1.1 get, with a task running at that moment. */

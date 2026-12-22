@@ -9,6 +9,7 @@ import android.telecom.TelecomManager
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import com.tasklock.app.data.AppList
 import com.tasklock.app.data.AppSettings
 import com.tasklock.app.data.TaskOccurrence
 import com.tasklock.app.domain.CommitmentMode
@@ -30,6 +31,8 @@ data class RestrictionSession(
     val breakUntil: Long? = null,
     /** The task is due but the user has not pressed Start. Restricted apps lead to that button. */
     val awaitingStart: Boolean = false,
+    /** Apps chosen for this task. Null means the list in the settings. */
+    val apps: Set<String>? = null,
 ) {
     fun isOnBreak(elapsed: Long): Boolean = breakUntil != null && elapsed < breakUntil
 }
@@ -69,7 +72,10 @@ class RestrictionController(context: Context) {
             .firstOrNull { it.state.isCurrent && it.state != OccurrenceState.POSTPONED && it.restrictApps && it.id !in keep }
             ?.let {
                 val breakUntil = it.breakState.anchor?.let { anchor -> anchor.elapsed + it.breakPlanned }
-                RestrictionSession(it.id, it.title, it.mode, it.effectiveStart, it.effectiveEnd, breakUntil, it.state == OccurrenceState.AWAITING_START)
+                RestrictionSession(
+                    it.id, it.title, it.mode, it.effectiveStart, it.effectiveEnd, breakUntil,
+                    it.state == OccurrenceState.AWAITING_START, AppList.decode(it.customApps),
+                )
             }
         mutableAwaiting.value = open.firstOrNull { it.state == OccurrenceState.AWAITING_START && it.id !in keep }?.id
     }
@@ -102,6 +108,8 @@ object BlockPolicy {
     ): Boolean {
         if (session == null || !isInForce(session, now, elapsed)) return false
         if (packageName in protectedApps) return false
+        // A task with its own apps uses them instead of the settings. The settings are never changed.
+        session.apps?.let { return packageName in it }
         return if (settings.restrictAllApps) {
             packageName in launchableApps && packageName !in settings.allowedApps
         } else {

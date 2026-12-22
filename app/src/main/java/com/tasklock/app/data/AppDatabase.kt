@@ -249,7 +249,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun scores(): ScoreDao
 
     companion object {
-        const val VERSION = 3
+        const val VERSION = 4
         const val NAME = "tasklock.db"
 
         /**
@@ -257,7 +257,7 @@ abstract class AppDatabase : RoomDatabase() {
          * fails and the file is left untouched. When VERSION is raised, add the Migration here.
          */
         fun open(context: Context, name: String = NAME): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, name).addMigrations(FROM_1_TO_2, FROM_2_TO_3).build()
+            Room.databaseBuilder(context, AppDatabase::class.java, name).addMigrations(FROM_1_TO_2, FROM_2_TO_3, FROM_3_TO_4).build()
 
         /** The open states of version 1. */
         private const val OPEN = "state IN ('PENDING','ACTIVE','POSTPONED')"
@@ -303,6 +303,14 @@ abstract class AppDatabase : RoomDatabase() {
         val FROM_2_TO_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE occurrences ADD COLUMN overtime INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        /** 1.1.3 to 1.2.1. Only adds columns. Null keeps every existing task on the apps in the settings. */
+        val FROM_3_TO_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE tasks ADD COLUMN customApps TEXT")
+                db.execSQL("ALTER TABLE occurrences ADD COLUMN customApps TEXT")
             }
         }
     }

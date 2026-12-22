@@ -28,6 +28,7 @@ import com.tasklock.app.data.WrongPasswordException
 import com.tasklock.app.domain.CommitmentMode
 import com.tasklock.app.domain.OccurrenceState
 import com.tasklock.app.restriction.BlockPolicy
+import com.tasklock.app.restriction.NotificationPolicy
 import com.tasklock.app.restriction.RestrictionController
 import com.tasklock.app.restriction.RestrictionSession
 import com.tasklock.app.system.AppLanguage
@@ -557,9 +558,9 @@ class SystemTest {
         val id = add()
         val repository = backups(container)
         val old = String(repository.createExport())
-            .replace("\"format\": 3", "\"format\": 1").replace("\"points\": 7", "\"points\": 250")
+            .replace("\"format\": 4", "\"format\": 1").replace("\"points\": 7", "\"points\": 250")
             .lines().filterNot { line ->
-                listOf("days", "reminderMinutes", "originalDuration", "breakAllowance", "upcomingMinutes", "overtime").any { line.trim().startsWith("\"$it\"") }
+                listOf("days", "reminderMinutes", "originalDuration", "breakAllowance", "upcomingMinutes", "overtime", "customApps").any { line.trim().startsWith("\"$it\"") }
             }.joinToString("\n").replace(Regex(",(\\s*[}\\]])"), "$1")
         assertTrue(old.contains("\"points\": 250") && old.contains("\"format\": 1"))
         repository.restore(repository.read(old.toByteArray(), null))
@@ -586,5 +587,74 @@ class SystemTest {
         val requested = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions!!
         assertFalse(requested.contains(android.Manifest.permission.INTERNET))
         assertFalse(requested.contains(android.Manifest.permission.SYSTEM_ALERT_WINDOW))
+    }
+
+    // Apps for one task (1.2.1)
+
+    @Test
+    fun taskAppsReplaceTheSettingsOnlyForThatTask() {
+        val settings = AppSettings(restrictedApps = setOf("game"), restrictAllApps = false)
+        val own = session.copy(apps = setOf("video", "phone"))
+        fun blocks(name: String, active: RestrictionSession?, s: AppSettings = settings) =
+            BlockPolicy.shouldBlock(name, active, s, protectedApps = setOf("phone"), launchableApps = setOf("game", "video", "phone"), now = 500)
+        assertTrue(blocks("video", own))
+        assertFalse("The settings list does not apply to that task", blocks("game", own))
+        assertFalse("Protected apps stay free even when chosen", blocks("phone", own))
+        assertFalse("Restrict all apps does not widen a task's own list", blocks("game", own, AppSettings(restrictAllApps = true)))
+        assertTrue("Without its own list a task uses the settings", blocks("game", session))
+        assertFalse(blocks("video", session))
+    }
+
+    @Test
+    fun theRunningTaskDecidesWhichAppsAreRestricted() = runBlocking {
+        val own = (container.coordinator.save(TaskDraft(title = "Study", mode = CommitmentMode.FLEXIBLE, customApps = setOf("video"))) as SaveResult.Saved).taskId
+        val other = (
+            container.coordinator.save(TaskDraft(title = "Read", mode = CommitmentMode.FLEXIBLE, startMinute = 17 * 60, endMinute = 17 * 60 + 30))
+                as SaveResult.Saved
+            ).taskId
+        container.settings.update { it.copy(restrictedApps = setOf("game")) }
+        goTo("2026-12-14T16:05")
+        assertEquals(setOf("video"), container.restriction.session.value?.apps)
+        container.coordinator.complete(today(own))
+        assertNull(container.restriction.session.value)
+        goTo("2026-12-14T17:05")
+        val next = container.restriction.session.value!!
+        assertEquals(today(other), next.occurrenceId)
+        assertNull("The next task is back on the settings", next.apps)
+        assertEquals("The settings were never changed", setOf("game"), container.settings.current().restrictedApps)
+    }
+
+    @Test
+    fun taskAppsSurviveABackupAndOlderFilesStillRead() = runBlocking {
+        container.coordinator.save(TaskDraft(title = "Study", customApps = setOf("video", "chat")))
+        val file = backups(container).createExport()
+        val other = newContainer(Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build(), "other")
+        backups(other).restore(backups(other).read(file, null))
+        assertEquals("chat\nvideo", other.db.tasks().tasks().single().customApps)
+
+        // A file written by 1.1.3 has format 3 and no customApps field.
+        val old = String(file).replace(Regex(",?\\s*\"customApps\":\\s*(null|\"[^\"]*\")"), "").replace("\"format\": 4", "\"format\": 3")
+        assertFalse(old.contains("customApps"))
+        backups(other).restore(backups(other).read(old.toByteArray(), null))
+        assertNull(other.db.tasks().tasks().single().customApps)
+        other.db.close()
+    }
+
+    @Test
+    fun notificationsOfRestrictedAppsAreSnoozedUntilTheEnd() {
+        val settings = AppSettings(restrictedApps = setOf("chat"))
+        val running = RestrictionSession("1:1", "T", CommitmentMode.STRICT, 0, 30 * 60_000L)
+        fun snooze(name: String, category: String? = null, ongoing: Boolean = false, active: RestrictionSession? = running, now: Long = 10 * 60_000L) =
+            NotificationPolicy.snoozeFor(name, category, ongoing, active, settings, setOf("sms"), setOf("chat", "sms"), now, 0)
+        assertEquals("Until the planned end", 20 * 60_000L, snooze("chat"))
+        assertNull("Other apps stay", snooze("mail"))
+        assertNull("Protected apps stay", snooze("sms"))
+        assertNull("Calls stay", snooze("chat", android.app.Notification.CATEGORY_CALL))
+        assertNull("Ongoing ones stay", snooze("chat", ongoing = true))
+        assertNull("No task, nothing hidden", snooze("chat", active = null))
+        assertNull("Not during a break", snooze("chat", active = running.copy(breakUntil = 5)))
+        assertEquals("Never a snooze of nothing", NotificationPolicy.MIN_SNOOZE, snooze("chat", now = 30 * 60_000L - 1))
+        assertEquals("Overdue: again and again in steps", NotificationPolicy.OVERDUE_SNOOZE, snooze("chat", now = 40 * 60_000L))
+        assertEquals("Task apps count too", 20 * 60_000L, NotificationPolicy.snoozeFor("video", null, false, running.copy(apps = setOf("video")), settings, emptySet(), emptySet(), 10 * 60_000L, 0))
     }
 }
