@@ -51,7 +51,7 @@ steal your time until you finish what you promised yourself. [English below](#en
 ## التشغيل
 
 - **أندرويد 10 أو أحدث.** متاح بالعربي (الافتراضي) والإنجليزي، وفيه وضع داكن ووضع فاتح.
-- **التثبيت:** نزّل ملف الـAPK من [آخر إصدار](https://github.com/Mahmoud-Abdo0/TaskLock/releases/latest) وافتحه على الموبايل. بعدها ادخل على **الإعدادات ← الأذونات** جوه التطبيق وفعّل
+- **التثبيت:** نزّل ملف الـAPK من [آخر إصدار](https://github.com/TaskLockApp/TaskLock/releases/latest) وافتحه على الموبايل. بعدها ادخل على **الإعدادات ← الأذونات** جوه التطبيق وفعّل
   الإشعارات والمنبّهات وخدمة الحظر. التفاصيل في [التوثيق التقني](docs/TECHNICAL.md#install).
 
 </div>
@@ -98,7 +98,7 @@ Android 10 (API 29) or newer. Arabic (default) and English, dark and light theme
 
 ### Download
 
-Get `TaskLock-x.y.z.apk` from the [latest release](https://github.com/Mahmoud-Abdo0/TaskLock/releases/latest) and open it on the phone. It updates earlier versions and keeps all data. Then turn on the permissions under Settings → Permissions in the app.
+Get `TaskLock-x.y.z.apk` from the [latest release](https://github.com/TaskLockApp/TaskLock/releases/latest) and open it on the phone. It updates earlier versions and keeps all data. Then turn on the permissions under Settings → Permissions in the app.
 
 ### Build from source
 
