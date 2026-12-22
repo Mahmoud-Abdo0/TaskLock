@@ -646,7 +646,8 @@ class SystemTest {
         val running = RestrictionSession("1:1", "T", CommitmentMode.STRICT, 0, 30 * 60_000L)
         fun snooze(name: String, category: String? = null, ongoing: Boolean = false, active: RestrictionSession? = running, now: Long = 10 * 60_000L) =
             NotificationPolicy.snoozeFor(name, category, ongoing, active, settings, setOf("sms"), setOf("chat", "sms"), now, 0)
-        assertEquals("Until the planned end", 20 * 60_000L, snooze("chat"))
+        assertEquals("In steps, so an early end brings them back soon", NotificationPolicy.STEP, snooze("chat"))
+        assertEquals("Until the planned end when it is near", 5 * 60_000L, snooze("chat", now = 25 * 60_000L))
         assertNull("Other apps stay", snooze("mail"))
         assertNull("Protected apps stay", snooze("sms"))
         assertNull("Calls stay", snooze("chat", android.app.Notification.CATEGORY_CALL))
@@ -654,7 +655,7 @@ class SystemTest {
         assertNull("No task, nothing hidden", snooze("chat", active = null))
         assertNull("Not during a break", snooze("chat", active = running.copy(breakUntil = 5)))
         assertEquals("Never a snooze of nothing", NotificationPolicy.MIN_SNOOZE, snooze("chat", now = 30 * 60_000L - 1))
-        assertEquals("Overdue: again and again in steps", NotificationPolicy.OVERDUE_SNOOZE, snooze("chat", now = 40 * 60_000L))
-        assertEquals("Task apps count too", 20 * 60_000L, NotificationPolicy.snoozeFor("video", null, false, running.copy(apps = setOf("video")), settings, emptySet(), emptySet(), 10 * 60_000L, 0))
+        assertEquals("Overdue: again and again in steps", NotificationPolicy.STEP, snooze("chat", now = 40 * 60_000L))
+        assertEquals("Task apps count too", NotificationPolicy.STEP, NotificationPolicy.snoozeFor("video", null, false, running.copy(apps = setOf("video")), settings, emptySet(), emptySet(), 10 * 60_000L, 0))
     }
 }

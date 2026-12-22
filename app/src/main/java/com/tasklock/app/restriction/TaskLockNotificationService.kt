@@ -26,8 +26,12 @@ object NotificationPolicy {
     /** Shortest snooze, so an overdue task does not snooze for nothing. Snoozed again when it comes back. */
     const val MIN_SNOOZE = 60_000L
 
-    /** While a task runs past its deadline nobody knows the end, so notifications come back in steps. */
-    const val OVERDUE_SNOOZE = 10 * 60_000L
+    /**
+     * Longest single snooze. Android cannot undo a snooze, so a task that ends early (completed, emergency,
+     * break) would otherwise hide notifications until its planned end. In steps they come back within
+     * this time, and are snoozed again while the restriction lasts. Also used while a task runs overdue.
+     */
+    const val STEP = 10 * 60_000L
 
     /** How long to snooze, or null to leave the notification alone. */
     fun snoozeFor(
@@ -45,7 +49,7 @@ object NotificationPolicy {
         if (ongoing || category in KEEP) return null
         if (!BlockPolicy.shouldBlock(packageName, session, settings, protectedApps, launchableApps, now, elapsed)) return null
         val left = session!!.endsAt - now
-        return if (left > 0) left.coerceAtLeast(MIN_SNOOZE) else OVERDUE_SNOOZE
+        return if (left > 0) left.coerceIn(MIN_SNOOZE, STEP) else STEP
     }
 
     private val KEEP = setOf(Notification.CATEGORY_CALL, Notification.CATEGORY_ALARM, Notification.CATEGORY_MISSED_CALL)
