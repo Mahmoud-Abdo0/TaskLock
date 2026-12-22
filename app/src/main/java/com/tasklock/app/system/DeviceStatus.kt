@@ -2,9 +2,11 @@ package com.tasklock.app.system
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.media.AudioManager
 import android.os.PowerManager
+import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
 import androidx.core.app.NotificationManagerCompat
 import com.tasklock.app.data.AppSettings
@@ -85,10 +87,20 @@ class DeviceStatusReader(private val context: Context, private val scheduler: Al
         notificationIssues = NotificationHealth.issues(notificationFacts(settings), settings.soundOn),
     )
 
-    private fun isAccessibilityEnabled(): Boolean =
-        context.getSystemService(AccessibilityManager::class.java)
+    /**
+     * Whether the user switched the service on. AccessibilityManager lists only services Android
+     * runs, so it reports false right when the user most needs to hear "switched on, not running":
+     * after an app update some phones leave the service off until a restart.
+     */
+    private fun isAccessibilityEnabled(): Boolean {
+        val switchedOn = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            ?.split(':')
+            ?.mapNotNull(ComponentName::unflattenFromString)
+            ?.any { it.packageName == context.packageName } == true
+        return switchedOn || context.getSystemService(AccessibilityManager::class.java)
             .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
             .any { it.resolveInfo?.serviceInfo?.packageName == context.packageName }
+    }
 
     private fun notificationFacts(settings: AppSettings): NotificationFacts {
         val manager = context.getSystemService(NotificationManager::class.java)

@@ -300,7 +300,7 @@
     <string name="perm_accessibility">App blocking (accessibility service)</string>
     <string name="perm_accessibility_body">To notice when a restricted app opens during a task and cover it. It also closes the App info page during a task, so that TaskLock is not force stopped, and shows the Start button when you come back to the phone. Without this no app is blocked.</string>
     <string name="perm_accessibility_withdraw">Withdraw consent</string>
-    <string name="perm_accessibility_not_running">The service is switched on, but Android is not running it. Switch it off and on again.</string>
+    <string name="perm_accessibility_not_running">The service is switched on, but Android is not running it. Switch it off and on again. This sometimes happens after a TaskLock update. If that does not help, restart the phone.</string>
     <string name="perm_review_allow">Read and decide</string>
     <string name="perm_open_accessibility">Open accessibility settings</string>
     <string name="perm_restricted_settings">If Android says “Restricted setting”: open App info, tap the ⋮ menu, choose “Allow restricted settings”, then try again.</string>

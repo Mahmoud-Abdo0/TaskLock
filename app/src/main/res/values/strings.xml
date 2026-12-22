@@ -320,7 +320,7 @@
     <string name="perm_accessibility">حظر التطبيقات (خدمة إمكانية الوصول)</string>
     <string name="perm_accessibility_body">لملاحظة فتح تطبيق مقيّد أثناء المهمة وتغطيته. ويغلق أيضًا صفحة «معلومات التطبيق» أثناء المهمة حتى لا يُوقف TaskLock إجباريًا، ويعرض زر بدء المهمة عند عودتك إلى الهاتف. من دونه لا يُحظر أي تطبيق.</string>
     <string name="perm_accessibility_withdraw">سحب الموافقة</string>
-    <string name="perm_accessibility_not_running">الخدمة مفعّلة لكن أندرويد لا يشغّلها. أوقفها ثم فعّلها من جديد.</string>
+    <string name="perm_accessibility_not_running">الخدمة مفعّلة لكن أندرويد لا يشغّلها. أوقفها ثم فعّلها من جديد. يحدث هذا أحيانًا بعد تحديث TaskLock، وإذا لم يكفِ ذلك فأعد تشغيل الهاتف.</string>
     <string name="perm_review_allow">اقرأ ثم قرّر</string>
     <string name="perm_open_accessibility">فتح إعدادات إمكانية الوصول</string>
     <string name="perm_restricted_settings">إذا ظهرت رسالة «إعداد محظور»: افتح معلومات التطبيق، واضغط قائمة ⋮، ثم اختر «السماح بالإعدادات المحظورة» وحاول مجددًا.</string>
