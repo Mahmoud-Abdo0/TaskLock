@@ -9,3 +9,5 @@ keystore/
 # Local tool config and binaries
 .mcp.json
 release/*.apk
+site/*.apk
+.vercel
