@@ -33,8 +33,18 @@ unchanged. Branch `redesign-1.2.1`; the original is `main`, tag `v1.1.3-original
     completed, a new WhatsApp message was shown normally.
   - Seen while testing: Android suspends TaskLock's accessibility service for about a second while `uiautomator dump`
     runs, so the "setup incomplete" banner flashes during such dumps. This is caused by the test tool, not the app.
-- Not checked on the device: English UI, light theme, medium and strict lock screens, overtime screen, re-snoozing
-  when a snooze ends while the task still runs (covered by unit tests).
+- Second round, two 2-minute trial tasks on the settings list, both completed and deleted afterwards (+9 points):
+  - Medium (4:54–4:56 PM): at the start, the notifications already showing from Instagram, Discord, TikTok, WhatsApp
+    and YouTube were all snoozed. Instagram showed the medium block screen with its name and the emergency button.
+  - At 4:56 the task went into overtime: the home card turned amber with the original time, "خلصت والله", skip,
+    emergency and break; TikTok showed the amber overtime block screen. The snoozes that ended at 4:56 were snoozed
+    again, until 5:06, with none visible.
+  - Completed at 4:57 (+2). All snoozed notifications came back at 5:06, within 10 minutes as stated in the app.
+  - Strict (5:08–5:10 PM): Discord's block screen and the home card had no emergency, skip or break. In overtime only
+    "خلصت والله" was offered and Instagram's block screen showed the overtime in amber. Completed (+7).
+  - English UI (rail on the left) and the light theme checked on home, statistics, schedule and settings; the
+    user's settings (Arabic, theme "System") restored afterwards.
+- Not checked on the device: a break taken during a task, rotating the screen.
 
 ## Version 1.1.3 (version code 5), 2026-12-19
 
